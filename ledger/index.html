@@ -527,14 +527,20 @@ function render(){
  if (typeof updateProfileMenu === "function") updateProfileMenu();
  const y=selected.getFullYear(),m=selected.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate(),offset=(first.getDay()+6)%7, sums=Array(days).fill(0);
  const prefix=key(first).slice(0,7), records=ledgerEntries().filter(r=>r.date===key(selected)).sort((a,b)=>b.amount-a.amount);
- for(const r of ledgerEntries())if(r.date.startsWith(prefix+'-'))sums[+r.date.slice(-2)-1]+=r.amount;
+ const dailyTotals = new Map();
+ for (const entry of ledgerEntries()) {
+  dailyTotals.set(entry.date, (dailyTotals.get(entry.date) || 0) + entry.amount);
+ }
+ for (let day = 1; day <= days; day++) {
+  sums[day - 1] = dailyTotals.get(key(new Date(y, m, day))) || 0;
+ }
  const max=Math.max(1,...sums),total=sums.reduce((a,b)=>a+b,0),level=v=>v<=0?0:v<5000?1:v<10000?2:v<=50000?3:4;
  $('#book').value=book;$('#month').textContent=y+'年 '+(m+1)+'月';$('#grid').replaceChildren();
  for(let i=0;i<Math.ceil((days+offset)/7)*7;i++){
- const d=new Date(y,m,i-offset+1),outside=d.getMonth()!==m,day=d.getDate(),val=sums[day-1],on=key(d)===key(selected);
+ const d=new Date(y,m,i-offset+1),outside=d.getMonth()!==m,day=d.getDate(),val=dailyTotals.get(key(d)) || 0,on=key(d)===key(selected);
  const btn=document.createElement('button');btn.className='cell'+(outside?' out':'')+(on?' selected':'');
- if(!outside){btn.style.background=colors[level(val)];btn.style.color=level(val)>=4?'#fff':'#303e35';}
- btn.innerHTML='<b>'+day+'</b>'+(!outside&&val?'<small>¥'+(val/100).toLocaleString('en-US')+'</small>':'');btn.setAttribute('aria-label',key(d)+(outside?'':' 支出'+money(val)));btn.setAttribute('aria-pressed',on);
+ if(!outside || val){btn.style.background=colors[level(val)];btn.style.color=level(val)>=4?'#fff':'#303e35';}
+ btn.innerHTML='<b>'+day+'</b>'+(val?'<small>'+money(val)+'</small>':'');btn.setAttribute('aria-label',key(d)+' 支出'+money(val));btn.setAttribute('aria-pressed',on);
  if(key(d)===key(new Date())){
  btn.classList.add('is-today');
  btn.setAttribute('aria-current','date');
