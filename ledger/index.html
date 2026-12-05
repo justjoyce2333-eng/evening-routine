@@ -494,7 +494,284 @@ body>header{position:sticky;top:0;z-index:50}
 #voice .draft-fields label{min-width:0;color:var(--muted)}#voice .draft-fields select{width:100%}
 #voice footer{position:sticky;bottom:-24px;background:var(--surface);border-top:1px solid var(--line);margin-top:18px;padding:14px 0 0;display:flex;justify-content:space-between;font-weight:600}
 #voice footer:has(button[hidden]){display:none}#voice #save-bills{background:#275b47;color:white}#voice #voice-original{background:var(--soft);padding:14px;border-radius:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
-</style></head><body><header><div class="nav"><div class="brand-stack"><b class="brand"><span class="mark" aria-hidden="true"><img src="/evening-routine/ledger/favicon.svg?v=3" width="30" height="30" alt=""></span>日账</b></div><span class="divider"></span><div class="book-stack"><select id="book" aria-label="选择账本"><option value="demo">示例账本</option><option value="mine">我的账本</option></select><div class="syncbar"><button id="import-local" hidden></button><span id="sync-status" role="status">登录后同步</span></div></div><div class="nav-account"><p class="nav-quote">一粥一饭，当思来处不易。</p><button id="account" class="account-button" type="button" aria-label="登录同步" title="登录同步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></button></div></div><section id="profile-menu" hidden aria-label="账户菜单"><div class="profile-identity"><span id="profile-avatar" aria-hidden="true"></span><div><strong id="profile-name"></strong><small id="profile-email"></small></div></div><div class="journey" title="累计有支出记录的日期，不要求连续"><div class="journey-label"><span>累计记账</span><small id="journey-scope"></small></div><div class="journey-value"><strong id="journey-days">0</strong><span>天</span></div></div><button id="theme-toggle" type="button" role="switch" aria-checked="false"><span class="theme-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>深色模式</span><span class="theme-switch" aria-hidden="true"></span></button><button id="profile-auth" type="button">登录同步</button><p id="profile-message" role="status"></p></section></header><main><div class="layout"><div class="calendar-column"><section class="calendar"><div class="monthbar"><h2 id="month"></h2><div class="controls"><button id="prev" aria-label="上个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14 6 8 12 14 18"/></svg></button><button id="today">今天</button><button id="next" aria-label="下个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 6 16 12 10 18"/></svg></button></div></div><div class="week"></div><div id="grid"></div></section><section class="category-panel"><h2>本月支出&amp;占比</h2><footer><div><small>本月支出</small><b id="total"></b></div><div><small>日均支出</small><b id="avg"></b></div><div class="spark" aria-hidden="true"></div><button id="summary-visibility" type="button" aria-label="显示本月和日均支出" aria-pressed="false" title="显示金额"></button></footer><div id="category-breakdown"></div></section></div><div class="sidebar"><aside><div class="eyebrow"><i></i> 当日明细</div><div class="datehead"><h2 id="date"></h2><small id="weekday"></small></div><div class="sum"><small>当日支出</small><b id="daytotal"></b></div><div class="listhead">支出记录 <span id="count"></span></div><div id="records"></div><div class="entry-actions"><button class="primary" id="addday">＋ 记一笔</button><button id="voice-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:middle"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg> 语音记账</button></div></aside></div><section id="category-dialog" aria-label="分类支出明细"><div class="dialoghead"><h2>分类明细</h2></div><p id="category-summary"></p><div id="category-tabs"></div><div id="category-items"></div></section></div></main><dialog><form><div class="dialoghead"><h2>记一笔</h2><button type="button" id="close" aria-label="关闭">×</button></div><label>日期<input name="date" type="date" required></label><label>金额（元）<input name="amount" type="number" step=".01" min=".01" max="99999999" required></label><label>项目<input name="name" maxlength="40" required></label><fieldset class="categories"><legend>分类</legend><div id="categories"></div></fieldset><div class="entry-actions"><button class="primary">保存</button><button type="button" id="delete-entry" hidden>删除</button></div><small id="error" role="alert"></small></form></dialog><dialog id="account-dialog"><div class="dialoghead"><h2>云端账本</h2><button type="button" id="account-close" aria-label="关闭">×</button></div><form id="login-form"><label>邮箱<input name="email" type="email" autocomplete="email" required></label><label>密码<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><button class="primary" type="submit">登录</button><div class="auth-actions"><button id="signup" type="button">首次使用，注册账号</button><button id="reset-password" type="button">忘记密码</button></div></form><div id="signed-in" hidden><p id="account-email"></p><button id="logout" class="another">退出登录</button></div><form id="new-password" hidden><label>新密码<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><button class="primary">更新密码</button></form><p id="account-message" role="status"></p></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.81.1/dist/umd/supabase.js" crossorigin="anonymous" integrity="sha384-qmLe2vls59SnfpN2OJ/tjAASSNP+R7nmj+MyytoaCmVRjJbVGsUaFkxJW4jGpaqh"></script><script>const $=s=>document.querySelector(s);
+</style><link rel="stylesheet" href="https://rsms.me/inter/inter.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap"><style>html[data-design="cards"] {
+  --neutral-0: #FFFFFF;
+  --neutral-50: #FAFAFA;
+  --neutral-100: #F5F5F5;
+  --neutral-200: #E5E5E5;
+  --neutral-300: #D4D4D4;
+  --neutral-400: #A1A1A1;
+  --neutral-500: #737373;
+  --neutral-600: #525252;
+  --neutral-700: #404040;
+  --neutral-800: #262626;
+  --neutral-900: #171717;
+  --neutral-950: #0A0A0A;
+  --primary-50: #F7F7F7;
+  --primary-100: #EDEDED;
+  --primary-200: #DEDEDE;
+  --primary-300: #C7C7C7;
+  --primary-400: #ABABAB;
+  --primary-500: #000000;
+  --primary-600: #000000;
+  --primary-700: #000000;
+  --primary-800: #000000;
+  --primary-900: #000000;
+  --primary-950: #000000;
+  --ds-font-sans: "InterVariable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ds-font-display: "InterDisplay", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --ds-font-mono: "DM Mono", ui-monospace, monospace;
+  --ds-heading-weight: 500;
+  --ds-spacing: 4px;
+  --ds-font-scale: 1;
+  --ds-radius-xs: 3px;
+  --ds-radius-sm: 5px;
+  --ds-radius-md: 6px;
+  --ds-radius-lg: 8px;
+  --ds-radius-xl: 10px;
+  --ds-radius-2xl: 13px;
+  --ds-radius-3xl: 19px;
+  --ds-radius-button: 8px;
+  --ds-radius-button-sm: 6px;
+  --canvas: #F5F5F5;
+  --inverse: #0A0A0A;
+  --inverse-hover: #1B1B1B;
+  --track-strong: #D4D4D4;
+  --track: #E5E5E5;
+  --subtle: #FAFAFA;
+  --tray: #E5E5E5;
+  --surface: #FFFFFF;
+  --raised: #FFFFFF;
+  --floating: #FFFFFF;
+  --field: #FFFFFF;
+  --control: #FFFFFF;
+  --control-hover: #FAFAFA;
+  --field-line: #E5E5E5;
+  --table-head: #FAFAFA;
+  --hover: rgb(10 10 10 / 0.04);
+  --selected: rgb(10 10 10 / 0.08);
+  --fg: #0A0A0A;
+  --fg-muted: #525252;
+  --fg-subtle: #A1A1A1;
+  --fg-disabled: #D4D4D4;
+  --fg-inverse: #FFFFFF;
+  --line-focus: #0A0A0A;
+  --line-strong: #D4D4D4;
+  --line: #E5E5E5;
+  --line-inverse: #FFFFFF;
+  --primary: #000000;
+  --primary-hover: #121212;
+  --primary-active: #090909;
+  --primary-foreground: #FFFFFF;
+  --switch-on: #000000;
+  --switch-on-hover: #010101;
+  --primary-subtle-stronger: rgb(0 0 0 / 0.24);
+  --primary-subtle-strong: rgb(0 0 0 / 0.16);
+  --primary-subtle: rgb(0 0 0 / 0.1);
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+  --neutral-fg: #262626;
+  --neutral: #737373;
+  --neutral-line: #E5E5E5;
+  --neutral-subtle: #F5F5F5;
+  --overlay: rgb(10 10 10 / 0.24);
+  --danger: #FB2C36;
+  --danger-fg: #82181A;
+  --danger-line: #FFC9C9;
+  --danger-subtle: #FEF2F2;
+  --warning: #FF6900;
+  --warning-fg: #7E2A0C;
+  --warning-line: #FFD6A7;
+  --warning-subtle: #FFF7ED;
+  --success: #00C950;
+  --success-fg: #0D542B;
+  --success-line: #B9F8CF;
+  --success-subtle: #F0FDF4;
+  --info: #2B7FFF;
+  --info-fg: #1C398E;
+  --info-line: #BEDBFF;
+  --info-subtle: #EFF6FF;
+  --highlight: #8E51FF;
+  --highlight-fg: #4D179A;
+  --highlight-line: #DDD6FF;
+  --highlight-subtle: #F5F3FF;
+  --caution: #FFB900;
+  --caution-fg: #7B3306;
+  --caution-line: #FEE685;
+  --caution-subtle: #FFFBEB;
+  --ds-shadow-xs: 0 0.5px 1px 0px rgb(0 0 0 / 0.088);
+  --ds-shadow-sm: 0 1px 2px 0px rgb(0 0 0 / 0.1);
+  --ds-shadow-md: 0 4px 8px 0px rgb(0 0 0 / 0.175);
+  --ds-shadow-lg: 0 8px 16px 0px rgb(0 0 0 / 0.275), 0 0 0 1px rgb(14 18 27 / 0.04);
+  --ds-shadow-field: 0 0.5px 1px 0px rgb(0 0 0 / 0.088);
+  --ds-shadow-control: 0 0.5px 1px 0px rgb(0 0 0 / 0.088);
+  --ds-shadow-button: 0 0 0 1px rgb(10 10 10 / 0.08), 0 1px 2px 0 rgb(10 10 10 / 0.12);
+  --ds-shadow-primary: inset 0 1px 0 0 rgb(255 255 255 / 0.16), 0 0 0 1px #000000, 0 1px 2px 0 rgb(10 10 10 / 0.24), 0 3px 6px -2px rgb(10 10 10 / 0.2);
+  --ds-shadow-inverse: inset 0 1px 0 0 rgb(255 255 255 / 0.16), 0 0 0 1px #0A0A0A, 0 1px 2px 0 rgb(10 10 10 / 0.24), 0 3px 6px -2px rgb(10 10 10 / 0.2);
+  --ds-shadow-danger: inset 0 1px 0 0 rgb(255 255 255 / 0.16), 0 0 0 1px #FB2C36, 0 1px 2px 0 rgb(10 10 10 / 0.24), 0 3px 6px -2px rgb(10 10 10 / 0.2);
+  --ds-shadow-badge: 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent), 0 1px 2px 0 color-mix(in srgb, currentColor 16%, transparent);
+  --ds-shadow-menu: 0 0 0 1px rgb(10 10 10 / 0.08), 0 1px 2px 0 rgb(10 10 10 / 0.12), 0 4px 8px -4px rgb(10 10 10 / 0.16);
+  --background: #F5F5F5;
+  --foreground: #0A0A0A;
+  --card: #FFFFFF;
+  --card-foreground: #0A0A0A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0A0A0A;
+  --secondary: #FAFAFA;
+  --secondary-foreground: #0A0A0A;
+  --muted-foreground: #525252;
+  --muted: #FAFAFA;
+  --accent: rgb(10 10 10 / 0.04);
+  --accent-foreground: #0A0A0A;
+  --destructive: #FB2C36;
+  --destructive-foreground: #FFFFFF;
+  --border: #E5E5E5;
+  --input: #E5E5E5;
+  --ring: #000000;
+  --chart-1: #2B7FFF;
+  --chart-2: #00C950;
+  --chart-3: #FF6900;
+  --chart-4: #8E51FF;
+  --chart-5: #FB2C36;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0A0A0A;
+  --sidebar-primary: #000000;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgb(10 10 10 / 0.04);
+  --sidebar-accent-foreground: #0A0A0A;
+  --sidebar-border: #E5E5E5;
+  --sidebar-ring: #000000;
+}
+
+html[data-design="cards"][data-theme="dark"] {
+  --canvas: #171717;
+  --inverse: #FFFFFF;
+  --inverse-hover: #EEEEEE;
+  --track-strong: #525252;
+  --track: #404040;
+  --subtle: #202020;
+  --tray: #171717;
+  --surface: #252525;
+  --raised: #2C2C2C;
+  --floating: #343434;
+  --field: #1E1E1E;
+  --control: #2C2C2C;
+  --control-hover: #343434;
+  --field-line: transparent;
+  --table-head: #2C2C2C;
+  --hover: rgb(255 255 255 / 0.06);
+  --selected: rgb(255 255 255 / 0.12);
+  --fg: #FFFFFF;
+  --fg-muted: #A1A1A1;
+  --fg-subtle: #737373;
+  --fg-disabled: #525252;
+  --fg-inverse: #0A0A0A;
+  --line-focus: #FFFFFF;
+  --line-strong: rgb(255 255 255 / 0.18);
+  --line: rgb(255 255 255 / 0.07);
+  --line-inverse: #252525;
+  --primary: #F2F2F2;
+  --primary-hover: #E2E2E2;
+  --primary-active: #C4C4C4;
+  --primary-foreground: #0A0A0A;
+  --switch-on: #737373;
+  --switch-on-hover: #888888;
+  --primary-subtle-stronger: rgb(242 242 242 / 0.24);
+  --primary-subtle-strong: rgb(242 242 242 / 0.16);
+  --primary-subtle: rgb(242 242 242 / 0.1);
+  --black: #0A0A0A;
+  --white: #FFFFFF;
+  --neutral-fg: #E5E5E5;
+  --neutral: #737373;
+  --neutral-line: #404040;
+  --neutral-subtle: rgb(255 255 255 / 0.1);
+  --overlay: rgb(0 0 0 / 0.6);
+  --danger: #FB2C36;
+  --danger-fg: #FFC9C9;
+  --danger-line: rgb(251 44 54 / 0.24);
+  --danger-subtle: rgb(251 44 54 / 0.16);
+  --warning: #FF6900;
+  --warning-fg: #FFD6A7;
+  --warning-line: rgb(255 105 0 / 0.24);
+  --warning-subtle: rgb(255 105 0 / 0.16);
+  --success: #00C950;
+  --success-fg: #B9F8CF;
+  --success-line: rgb(0 201 80 / 0.24);
+  --success-subtle: rgb(0 201 80 / 0.16);
+  --info: #2B7FFF;
+  --info-fg: #BEDBFF;
+  --info-line: rgb(43 127 255 / 0.24);
+  --info-subtle: rgb(43 127 255 / 0.16);
+  --highlight: #8E51FF;
+  --highlight-fg: #DDD6FF;
+  --highlight-line: rgb(142 81 255 / 0.24);
+  --highlight-subtle: rgb(142 81 255 / 0.16);
+  --caution: #FFB900;
+  --caution-fg: #FEE685;
+  --caution-line: rgb(255 185 0 / 0.24);
+  --caution-subtle: rgb(255 185 0 / 0.16);
+  --ds-shadow-xs: 0 0.5px 1px 0px rgb(0 0 0 / 0.263);
+  --ds-shadow-sm: 0 0 0 1px #343434, 0 1px 2px 0px rgb(0 0 0 / 0.3);
+  --ds-shadow-md: 0 0 0 1px #424242, 0 4px 8px 0px rgb(0 0 0 / 0.525);
+  --ds-shadow-lg: 0 0 0 1px #424242, 0 8px 16px 0px rgb(0 0 0 / 0.8);
+  --ds-shadow-field: inset 0 1px 2px 0px rgb(0 0 0 / 0.3);
+  --ds-shadow-control: 0 1px 2px 0px rgb(0 0 0 / 0.3);
+  --ds-shadow-button: 0 0 0 0.5px #434343, 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --ds-shadow-primary: 0 0 0 0.5px #F2F2F2, 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --ds-shadow-inverse: 0 0 0 0.5px #FFFFFF, 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --ds-shadow-danger: 0 0 0 0.5px #FB2C36, 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --ds-shadow-badge: 0 0 0 0.5px color-mix(in srgb, currentColor 34%, #000), 0 1px 2px 0 rgb(0 0 0 / 0.5);
+  --ds-shadow-menu: 0 0 0 0.5px #434343, 0 1px 2px 0 rgb(0 0 0 / 0.5), 0 4px 8px -4px rgb(0 0 0 / 0.5);
+  --background: #171717;
+  --foreground: #FFFFFF;
+  --card: #252525;
+  --card-foreground: #FFFFFF;
+  --popover: #343434;
+  --popover-foreground: #FFFFFF;
+  --secondary: #202020;
+  --secondary-foreground: #FFFFFF;
+  --muted-foreground: #A1A1A1;
+  --muted: #202020;
+  --accent: rgb(255 255 255 / 0.06);
+  --accent-foreground: #FFFFFF;
+  --destructive: #FB2C36;
+  --destructive-foreground: #FFFFFF;
+  --border: rgb(255 255 255 / 0.07);
+  --input: rgb(255 255 255 / 0.07);
+  --ring: #F2F2F2;
+  --chart-1: #2B7FFF;
+  --chart-2: #00C950;
+  --chart-3: #FF6900;
+  --chart-4: #8E51FF;
+  --chart-5: #FB2C36;
+  --sidebar: #252525;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #F2F2F2;
+  --sidebar-primary-foreground: #0A0A0A;
+  --sidebar-accent: rgb(255 255 255 / 0.06);
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgb(255 255 255 / 0.07);
+  --sidebar-ring: #F2F2F2;
+}
+
+#theme-settings{max-width:380px}.theme-row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border-top:1px solid var(--line)}.theme-row label{margin:0;font-size:14px}.theme-row select{padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}#theme-dark{appearance:none;cursor:pointer;width:40px;height:24px;border-radius:99px;padding:3px;margin:0;background:var(--soft);border:1px solid var(--muted)}#theme-dark::after{content:'';display:block;width:16px;height:16px;border-radius:100%;background:var(--muted)}#theme-dark:checked{background:var(--ink)}#theme-dark:checked::after{background:var(--surface);transform:translateX(16px)}
+html[data-design=cards]{--paper:var(--canvas);--ink:var(--fg);--soft:var(--subtle);--muted:var(--fg-muted)}
+html[data-design=cards] body{background:var(--canvas);color:var(--fg);font-family:var(--ds-font-sans);font-variant-numeric:tabular-nums}
+html[data-design=cards] :is(.calendar,.sidebar aside,.category-panel,#category-dialog){border:0;background:var(--surface);border-radius:var(--ds-radius-2xl);box-shadow:var(--ds-shadow-sm)}
+html[data-design=cards] :is(dialog,#profile-menu){border:0;background:var(--floating);color:var(--fg);box-shadow:var(--ds-shadow-lg);border-radius:var(--ds-radius-3xl)}
+html[data-design=cards] :is(h1,h2){font-family:var(--ds-font-display);font-weight:500;letter-spacing:-.02em}
+html[data-design=cards] :is(.cell small,.record strong,.sum b,footer b){font-family:var(--ds-font-mono)}
+html[data-design=cards] :is(.sum,.controls,.category-panel footer){background:var(--subtle);border-radius:var(--ds-radius-lg)}
+html[data-design=cards] :is(.primary,#addday,#voice-open,#voice #save-bills){border-radius:var(--ds-radius-button);box-shadow:var(--ds-shadow-button)}
+html[data-design=cards] :is(.primary,#addday,#voice #save-bills){background:var(--primary);color:var(--primary-foreground)}
+html[data-design=cards] #voice-open{background:var(--control);color:var(--fg)}
+html[data-design=cards] :is(input:not([type=radio]):not([type=checkbox]),textarea){background:var(--field);border-color:var(--field-line);color:var(--fg);box-shadow:var(--ds-shadow-field)}
+html[data-design=cards] :focus-visible{outline:2px solid var(--line-focus);outline-offset:2px}
+form .entry-actions.confirming-delete{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form .entry-actions.confirming-delete :is(.primary,#delete-entry){width:100%;min-width:0;height:44px;min-height:44px;padding:0 8px;box-sizing:border-box}
+html form .entry-actions.confirming-delete .primary{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important;box-shadow:none}
+html form .entry-actions.confirming-delete #delete-entry{color:white;background:#c32e37;border:1px solid #c32e37}
+</style></head><body><header><div class="nav"><div class="brand-stack"><b class="brand"><span class="mark" aria-hidden="true"><img src="/evening-routine/ledger/favicon.svg?v=3" width="30" height="30" alt=""></span>日账</b></div><span class="divider"></span><div class="book-stack"><select id="book" aria-label="选择账本"><option value="demo">示例账本</option><option value="mine">我的账本</option></select><div class="syncbar"><button id="import-local" hidden></button><span id="sync-status" role="status">登录后同步</span></div></div><div class="nav-account"><p class="nav-quote">一粥一饭，当思来处不易。</p><button id="account" class="account-button" type="button" aria-label="登录同步" title="登录同步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></button></div></div><section id="profile-menu" hidden aria-label="账户菜单"><div class="profile-identity"><span id="profile-avatar" aria-hidden="true"></span><div><strong id="profile-name"></strong><small id="profile-email"></small></div></div><div class="journey" title="累计有支出记录的日期，不要求连续"><div class="journey-label"><span>累计记账</span><small id="journey-scope"></small></div><div class="journey-value"><strong id="journey-days">0</strong><span>天</span></div></div><button id="theme-toggle" type="button" aria-haspopup="dialog"><span class="theme-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>切换主题</span><span aria-hidden="true">›</span></button><button id="profile-auth" type="button">登录同步</button><p id="profile-message" role="status"></p></section></header><main><div class="layout"><div class="calendar-column"><section class="calendar"><div class="monthbar"><h2 id="month"></h2><div class="controls"><button id="prev" aria-label="上个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14 6 8 12 14 18"/></svg></button><button id="today">今天</button><button id="next" aria-label="下个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 6 16 12 10 18"/></svg></button></div></div><div class="week"></div><div id="grid"></div></section><section class="category-panel"><h2>本月支出&amp;占比</h2><footer><div><small>本月支出</small><b id="total"></b></div><div><small>日均支出</small><b id="avg"></b></div><div class="spark" aria-hidden="true"></div><button id="summary-visibility" type="button" aria-label="显示本月和日均支出" aria-pressed="false" title="显示金额"></button></footer><div id="category-breakdown"></div></section></div><div class="sidebar"><aside><div class="eyebrow"><i></i> 当日明细</div><div class="datehead"><h2 id="date"></h2><small id="weekday"></small></div><div class="sum"><small>当日支出</small><b id="daytotal"></b></div><div class="listhead">支出记录 <span id="count"></span></div><div id="records"></div><div class="entry-actions"><button class="primary" id="addday">＋ 记一笔</button><button id="voice-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:middle"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg> 语音记账</button></div></aside></div><section id="category-dialog" aria-label="分类支出明细"><div class="dialoghead"><h2>分类明细</h2></div><p id="category-summary"></p><div id="category-tabs"></div><div id="category-items"></div></section></div></main><dialog><form><div class="dialoghead"><h2>记一笔</h2><button type="button" id="close" aria-label="关闭">×</button></div><label>日期<input name="date" type="date" required></label><label>金额（元）<input name="amount" type="number" step=".01" min=".01" max="99999999" required></label><label>项目<input name="name" maxlength="40" required></label><fieldset class="categories"><legend>分类</legend><div id="categories"></div></fieldset><div class="entry-actions"><button class="primary">保存</button><button type="button" id="delete-entry" hidden>删除</button></div><small id="error" role="alert"></small></form></dialog><dialog id="theme-settings" aria-labelledby="theme-title"><div class="dialoghead"><h2 id="theme-title">切换主题</h2><button aria-label="关闭" type="button">×</button></div><div class="theme-row"><label for="theme-dark">深色模式</label><input id="theme-dark" type="checkbox" role="switch"></div><div class="theme-row"><label for="design-choice">设计风格</label><select id="design-choice"><option value="classic">日账经典</option><option value="cards">Cards 卡片</option></select></div></dialog><dialog id="account-dialog"><div class="dialoghead"><h2>云端账本</h2><button type="button" id="account-close" aria-label="关闭">×</button></div><form id="login-form"><label>邮箱<input name="email" type="email" autocomplete="email" required></label><label>密码<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><button class="primary" type="submit">登录</button><div class="auth-actions"><button id="signup" type="button">首次使用，注册账号</button><button id="reset-password" type="button">忘记密码</button></div></form><div id="signed-in" hidden><p id="account-email"></p><button id="logout" class="another">退出登录</button></div><form id="new-password" hidden><label>新密码<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><button class="primary">更新密码</button></form><p id="account-message" role="status"></p></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.81.1/dist/umd/supabase.js" crossorigin="anonymous" integrity="sha384-qmLe2vls59SnfpN2OJ/tjAASSNP+R7nmj+MyytoaCmVRjJbVGsUaFkxJW4jGpaqh"></script><script>const $=s=>document.querySelector(s);
 const colors=['#f3f4f0','#e3efe5','#b5d5bf','#76ac8c','#285d46'];
 let summaryVisible = false;
 const categories=['餐饮','医疗','交通','购物','其它','娱乐'];
@@ -1081,11 +1358,22 @@ $('#profile-auth').onclick=async()=>{
 };
 function applyTheme(dark){
  document.documentElement.dataset.theme=dark?'dark':'light';
- $('#theme-toggle').setAttribute('aria-checked',String(dark));
+ $('#theme-dark').checked=dark;
 }
 let savedDark=false;try{savedDark=localStorage.getItem('rizhang-theme')==='dark'}catch{}
 applyTheme(savedDark);
-$('#theme-toggle').onclick=()=>{
+const settings=$('#theme-settings'), design=$('#design-choice');
+function applyDesign(value){
+ design.value=value==='cards'?'cards':'classic';
+ document.documentElement.dataset.design=design.value;
+}
+let savedDesign;try{savedDesign=localStorage.getItem('rizhang-design')}catch{}
+applyDesign(savedDesign);
+design.onchange=()=>{applyDesign(design.value);try{localStorage.setItem('rizhang-design',design.value)}catch{}};
+$('#theme-toggle').onclick=()=>{setProfileOpen(false);settings.showModal();};
+settings.querySelector('button').onclick=()=>settings.close();
+settings.addEventListener('close',()=>accountTrigger.focus());
+$('#theme-dark').onchange=()=>{
  const dark=document.documentElement.dataset.theme!=='dark';
  applyTheme(dark);try{localStorage.setItem('rizhang-theme',dark?'dark':'light')}catch{}
 };
@@ -1127,6 +1415,7 @@ document.querySelector('#logout-proceed').onclick=async()=>{
 </script><script>
 function setDeleteConfirmation(active) {
  const primary = form.querySelector('.entry-actions .primary');
+ primary.parentElement.classList.toggle('confirming-delete',active);
  primary.type = active ? 'button' : 'submit';
  primary.textContent = active ? '取消' : '保存';
  primary.onclick = active ? () => setDeleteConfirmation(false) : null;
