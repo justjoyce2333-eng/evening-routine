@@ -478,7 +478,23 @@ body>header{position:sticky;top:0;z-index:50}
 #logout-error{color:#c43b3b;font-size:12px}
 #logout-error:empty{display:none}
 .entry-actions{display:flex;gap:12px}.entry-actions .primary{flex:1;width:auto}#delete-entry{border:1px solid #d24444;color:#c83b3b;border-radius:999px;padding:12px 24px;min-height:44px}#delete-entry:hover{background:#d2444410}[data-theme="dark"] #delete-entry{color:#ff9999;border-color:#e77474}#import-local{display:none!important}
-</style><link rel="icon" type="image/svg+xml" sizes="any" href="/evening-routine/ledger/favicon.svg?v=3"><style>.entry-actions{display:flex;gap:8px;margin-top:18px}.entry-actions button,#voice button{border-radius:22px;padding:10px 14px}.entry-actions #addday,.entry-actions #voice-open{flex:1;width:auto;margin:0;height:42px}.entry-actions #voice-open{background:#dceee3;color:#194f37}#voice textarea{width:100%;min-height:85px;font:inherit;padding:10px}#voice fieldset{border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:12px}#voice label{margin:5px 0}#voice footer{margin:12px 0 0;padding:8px 0;background:transparent;gap:8px}#voice select{padding:6px}#voice p{line-height:1.5}</style></head><body><header><div class="nav"><div class="brand-stack"><b class="brand"><span class="mark" aria-hidden="true"><img src="/evening-routine/ledger/favicon.svg?v=3" width="30" height="30" alt=""></span>日账</b></div><span class="divider"></span><div class="book-stack"><select id="book" aria-label="选择账本"><option value="demo">示例账本</option><option value="mine">我的账本</option></select><div class="syncbar"><button id="import-local" hidden></button><span id="sync-status" role="status">登录后同步</span></div></div><div class="nav-account"><p class="nav-quote">一粥一饭，当思来处不易。</p><button id="account" class="account-button" type="button" aria-label="登录同步" title="登录同步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></button></div></div><section id="profile-menu" hidden aria-label="账户菜单"><div class="profile-identity"><span id="profile-avatar" aria-hidden="true"></span><div><strong id="profile-name"></strong><small id="profile-email"></small></div></div><div class="journey" title="累计有支出记录的日期，不要求连续"><div class="journey-label"><span>累计记账</span><small id="journey-scope"></small></div><div class="journey-value"><strong id="journey-days">0</strong><span>天</span></div></div><button id="theme-toggle" type="button" role="switch" aria-checked="false"><span class="theme-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>深色模式</span><span class="theme-switch" aria-hidden="true"></span></button><button id="profile-auth" type="button">登录同步</button><p id="profile-message" role="status"></p></section></header><main><div class="layout"><div class="calendar-column"><section class="calendar"><div class="monthbar"><h2 id="month"></h2><div class="controls"><button id="prev" aria-label="上个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14 6 8 12 14 18"/></svg></button><button id="today">今天</button><button id="next" aria-label="下个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 6 16 12 10 18"/></svg></button></div></div><div class="week"></div><div id="grid"></div></section><section class="category-panel"><h2>本月支出&amp;占比</h2><footer><div><small>本月支出</small><b id="total"></b></div><div><small>日均支出</small><b id="avg"></b></div><div class="spark" aria-hidden="true"></div><button id="summary-visibility" type="button" aria-label="显示本月和日均支出" aria-pressed="false" title="显示金额"></button></footer><div id="category-breakdown"></div></section></div><div class="sidebar"><aside><div class="eyebrow"><i></i> 当日明细</div><div class="datehead"><h2 id="date"></h2><small id="weekday"></small></div><div class="sum"><small>当日支出</small><b id="daytotal"></b></div><div class="listhead">支出记录 <span id="count"></span></div><div id="records"></div><div class="entry-actions"><button class="primary" id="addday">＋ 记一笔</button><button id="voice-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:middle"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg> 语音记账</button></div></aside></div><section id="category-dialog" aria-label="分类支出明细"><div class="dialoghead"><h2>分类明细</h2></div><p id="category-summary"></p><div id="category-tabs"></div><div id="category-items"></div></section></div></main><dialog><form><div class="dialoghead"><h2>记一笔</h2><button type="button" id="close" aria-label="关闭">×</button></div><label>日期<input name="date" type="date" required></label><label>金额（元）<input name="amount" type="number" step=".01" min=".01" max="99999999" required></label><label>项目<input name="name" maxlength="40" required></label><fieldset class="categories"><legend>分类</legend><div id="categories"></div></fieldset><div class="entry-actions"><button class="primary">保存</button><button type="button" id="delete-entry" hidden>删除</button></div><small id="error" role="alert"></small></form></dialog><dialog id="account-dialog"><div class="dialoghead"><h2>云端账本</h2><button type="button" id="account-close" aria-label="关闭">×</button></div><form id="login-form"><label>邮箱<input name="email" type="email" autocomplete="email" required></label><label>密码<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><button class="primary" type="submit">登录</button><div class="auth-actions"><button id="signup" type="button">首次使用，注册账号</button><button id="reset-password" type="button">忘记密码</button></div></form><div id="signed-in" hidden><p id="account-email"></p><button id="logout" class="another">退出登录</button></div><form id="new-password" hidden><label>新密码<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><button class="primary">更新密码</button></form><p id="account-message" role="status"></p></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.81.1/dist/umd/supabase.js" crossorigin="anonymous" integrity="sha384-qmLe2vls59SnfpN2OJ/tjAASSNP+R7nmj+MyytoaCmVRjJbVGsUaFkxJW4jGpaqh"></script><script>const $=s=>document.querySelector(s);
+</style><link rel="icon" type="image/svg+xml" sizes="any" href="/evening-routine/ledger/favicon.svg?v=3"><style>.entry-actions{display:flex;gap:8px;margin-top:18px}.entry-actions button,#voice button{border-radius:22px;padding:10px 14px}.entry-actions #addday,.entry-actions #voice-open{flex:1;width:auto;margin:0;height:42px}.entry-actions #voice-open{background:#dceee3;color:#194f37}#voice textarea{width:100%;min-height:85px;font:inherit;padding:10px}#voice fieldset{border:1px solid var(--line);border-radius:12px;margin:10px 0;padding:12px}#voice label{margin:5px 0}#voice footer{margin:12px 0 0;padding:8px 0;background:transparent;gap:8px}#voice select{padding:6px}#voice p{line-height:1.5}</style><style>
+#voice{width:min(480px,calc(100vw - 24px));padding:24px;color:var(--ink);background:var(--surface)}
+#voice .dialoghead{margin-bottom:16px}
+#voice textarea{display:block;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);padding:14px;line-height:1.6;resize:vertical}
+#voice .voice-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+#voice .voice-tools button,#voice .voice-tools select{border:0;background:var(--soft);color:var(--ink);font:inherit;border-radius:30px;padding:8px 12px}
+#voice [role=status]{font-size:12px;color:var(--muted)}
+#voice .draft-card{border:1px solid var(--line);border-radius:16px;margin:10px 0;padding:12px}
+#voice .draft-preview{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;text-align:left;gap:6px 10px;align-items:center;border-radius:8px;padding:4px}
+#voice .draft-preview b{font-weight:550;overflow-wrap:anywhere}
+#voice .draft-preview small{color:var(--muted)}
+#voice .draft-preview strong{grid-column:2;grid-row:1/3;font-size:18px}
+#voice .draft-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#voice .draft-fields label{min-width:0;color:var(--muted)}#voice .draft-fields select{width:100%}
+#voice footer{position:sticky;bottom:-24px;background:var(--surface);border-top:1px solid var(--line);margin-top:18px;padding:14px 0 0;display:flex;justify-content:space-between;font-weight:600}
+#voice footer:has(button[hidden]){display:none}#voice #save-bills{background:#275b47;color:white}#voice #voice-original{background:var(--soft);padding:14px;border-radius:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body><header><div class="nav"><div class="brand-stack"><b class="brand"><span class="mark" aria-hidden="true"><img src="/evening-routine/ledger/favicon.svg?v=3" width="30" height="30" alt=""></span>日账</b></div><span class="divider"></span><div class="book-stack"><select id="book" aria-label="选择账本"><option value="demo">示例账本</option><option value="mine">我的账本</option></select><div class="syncbar"><button id="import-local" hidden></button><span id="sync-status" role="status">登录后同步</span></div></div><div class="nav-account"><p class="nav-quote">一粥一饭，当思来处不易。</p><button id="account" class="account-button" type="button" aria-label="登录同步" title="登录同步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></button></div></div><section id="profile-menu" hidden aria-label="账户菜单"><div class="profile-identity"><span id="profile-avatar" aria-hidden="true"></span><div><strong id="profile-name"></strong><small id="profile-email"></small></div></div><div class="journey" title="累计有支出记录的日期，不要求连续"><div class="journey-label"><span>累计记账</span><small id="journey-scope"></small></div><div class="journey-value"><strong id="journey-days">0</strong><span>天</span></div></div><button id="theme-toggle" type="button" role="switch" aria-checked="false"><span class="theme-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>深色模式</span><span class="theme-switch" aria-hidden="true"></span></button><button id="profile-auth" type="button">登录同步</button><p id="profile-message" role="status"></p></section></header><main><div class="layout"><div class="calendar-column"><section class="calendar"><div class="monthbar"><h2 id="month"></h2><div class="controls"><button id="prev" aria-label="上个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14 6 8 12 14 18"/></svg></button><button id="today">今天</button><button id="next" aria-label="下个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 6 16 12 10 18"/></svg></button></div></div><div class="week"></div><div id="grid"></div></section><section class="category-panel"><h2>本月支出&amp;占比</h2><footer><div><small>本月支出</small><b id="total"></b></div><div><small>日均支出</small><b id="avg"></b></div><div class="spark" aria-hidden="true"></div><button id="summary-visibility" type="button" aria-label="显示本月和日均支出" aria-pressed="false" title="显示金额"></button></footer><div id="category-breakdown"></div></section></div><div class="sidebar"><aside><div class="eyebrow"><i></i> 当日明细</div><div class="datehead"><h2 id="date"></h2><small id="weekday"></small></div><div class="sum"><small>当日支出</small><b id="daytotal"></b></div><div class="listhead">支出记录 <span id="count"></span></div><div id="records"></div><div class="entry-actions"><button class="primary" id="addday">＋ 记一笔</button><button id="voice-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:middle"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg> 语音记账</button></div></aside></div><section id="category-dialog" aria-label="分类支出明细"><div class="dialoghead"><h2>分类明细</h2></div><p id="category-summary"></p><div id="category-tabs"></div><div id="category-items"></div></section></div></main><dialog><form><div class="dialoghead"><h2>记一笔</h2><button type="button" id="close" aria-label="关闭">×</button></div><label>日期<input name="date" type="date" required></label><label>金额（元）<input name="amount" type="number" step=".01" min=".01" max="99999999" required></label><label>项目<input name="name" maxlength="40" required></label><fieldset class="categories"><legend>分类</legend><div id="categories"></div></fieldset><div class="entry-actions"><button class="primary">保存</button><button type="button" id="delete-entry" hidden>删除</button></div><small id="error" role="alert"></small></form></dialog><dialog id="account-dialog"><div class="dialoghead"><h2>云端账本</h2><button type="button" id="account-close" aria-label="关闭">×</button></div><form id="login-form"><label>邮箱<input name="email" type="email" autocomplete="email" required></label><label>密码<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><button class="primary" type="submit">登录</button><div class="auth-actions"><button id="signup" type="button">首次使用，注册账号</button><button id="reset-password" type="button">忘记密码</button></div></form><div id="signed-in" hidden><p id="account-email"></p><button id="logout" class="another">退出登录</button></div><form id="new-password" hidden><label>新密码<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><button class="primary">更新密码</button></form><p id="account-message" role="status"></p></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.81.1/dist/umd/supabase.js" crossorigin="anonymous" integrity="sha384-qmLe2vls59SnfpN2OJ/tjAASSNP+R7nmj+MyytoaCmVRjJbVGsUaFkxJW4jGpaqh"></script><script>const $=s=>document.querySelector(s);
 const colors=['#f3f4f0','#e3efe5','#b5d5bf','#76ac8c','#285d46'];
 let summaryVisible = false;
 const categories=['餐饮','医疗','交通','购物','其它','娱乐'];
@@ -1130,7 +1146,7 @@ $('#delete-entry').onclick=async()=>{
  }catch(error){$('#error').textContent=error?.message?.includes('ENTRY_CONFLICT')?'这笔记录已在其他设备修改，请重新打开后再删除。':'删除失败，请重试';}
  finally{cloudSaving=false;form.querySelectorAll('button').forEach(b=>b.disabled=false);}
 };
-</script><dialog id="voice" aria-labelledby="voice-title"><div class="dialoghead"><h2 id="voice-title">语音记账</h2><button type="button" aria-label="关闭">×</button></div><textarea aria-label="账单描述" placeholder="昨天快递费二十三块九，罗森烤肠五块"></textarea><div><button id="mic">开始录音</button><button id="parse-bills">整理账单</button></div><p role="status"></p><section></section><footer><span></span><button class="primary" id="save-bills" hidden>记入账本</button></footer></dialog><script>(() => {
+</script><dialog id="voice" aria-labelledby="voice-title"><div class="dialoghead"><h2 id="voice-title">语音记账</h2><button type="button" aria-label="关闭">×</button></div><textarea aria-label="账单描述" placeholder="昨天快递费二十三块九，罗森烤肠五块"></textarea><div id="voice-original" hidden></div><div class="voice-tools"><select aria-label="识别方式" id="voice-engine"><option value="device">Whisper 中文（首次约 250 MB）</option><option value="system">浏览器听写</option></select><button id="mic">开始录音</button><button id="parse-bills">整理账单</button></div><button id="revise-voice" hidden>修改原话</button><p role="status"></p><section></section><footer><span></span><button class="primary" id="save-bills" hidden>记入账本</button></footer></dialog><script>(() => {
  const panel = $('#voice'), mic = $('#mic'), parse = $('#parse-bills'), save = $('#save-bills');
  const input = panel.querySelector('textarea'), status = panel.querySelector('p'), list = panel.querySelector('section');
  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1143,22 +1159,36 @@ $('#delete-entry').onclick=async()=>{
   return total+digit;
  }
  function localDraft(text) {
-  let date=relative(0), pending='';
-  const output=[];
-  for(let part of text.split(/[，,。；;\n]|然后|另外|后来/).filter(Boolean)){
-   part=(pending+part).trim();pending='';
-   const day=part.match(/前天|昨天|今天/);if(day)date=relative(({前天:-2,昨天:-1,今天:0})[day[0]]);
-   const match=part.match(/(\d+(?:\.\d+)?|[零一二两三四五六七八九十百千]+)\s*(?:块钱|块|元)([一二两三四五六七八九\d](?:毛|角)?(?:[一二三四五六七八九\d]分?)?)?/);
-   if(!match){pending=part+' ';continue;}
-   const tail=(match[2]||'').replace(/[毛角分]/g,'');
-   const fraction=[...tail].map(number).join('');
-   const amount=number(match[1])+(fraction?Number('0.'+fraction):0);
-   const name=part.replace(match[0],'').replace(/今天|昨天|前天|花了|花费|买了|的钱|^的|^去/g,'').trim()||'支出';
-   const category=/早餐|午餐|晚餐|烤肠|零食|包子|咖啡|餐厅/.test(name)?0:/医院|药/.test(name)?1:/地铁|打车|公交/.test(name)?2:/快递|邮寄/.test(name)?4:/超市|手机|衣服|购物/.test(name)?3:/电影|游戏/.test(name)?5:4;
-   output.push({date,name,amount,category});
+  const normalize={'塊':'块','圓':'元','兩':'两','點':'点','買':'买','費':'费','腸':'肠','餐飲':'餐饮'};
+  const source=text.normalize('NFKC').replace(/[塊圓兩點買費腸]/g,c=>normalize[c]);
+  const digits='零〇一二两三四五六七八九';
+  const numeral='(?:\\d+(?:\\.\\d+)?|['+digits+'十百千]+(?:点['+digits+']+)?)';
+  const digit='['+digits+'\\d]';
+  const price=new RegExp('('+numeral+')\\s*(?:块钱|块|元)(?:('+digit+')(?:毛|角)?(?:('+digit+')分?)?)?','g');
+  const drafts=[];
+  let date=relative(0), cursor=0;
+  function toNumber(word){
+   const parts=word.replace(/〇/g,'零').split('点');
+   return number(parts[0])+(parts[1]?Number('0.'+[...parts[1]].map(number).join('')):0);
   }
-  if(pending.trim())output.push({date,name:pending.trim(),amount:'',category:4});
-  return output;
+  function draft(description,amount){
+   const dates=description.match(/今天|昨天|前天/g);
+   if(dates)date=relative(({今天:0,昨天:-1,前天:-2})[dates.at(-1)]);
+   const name=description.replace(/今天|昨天|前天|然后|后来|另外|一共花了|花了|花费|买了|[，,。；;：:\n]/g,' ').trim().replace(/^(还有|再加一笔|又去|以及|我去|去|和|又|还|的)\s*/,'').trim();
+   const category=/早餐|午餐|晚餐|烤肠|零食|包子|咖啡|餐厅|吃饭|奶茶/.test(name)?0:/医院|药/.test(name)?1:/地铁|打车|公交/.test(name)?2:/快递|邮寄/.test(name)?4:/超市|手机|衣服|购物|盒马/.test(name)?3:/电影|游戏/.test(name)?5:4;
+   drafts.push({date,name:name||'支出',amount,category});
+  }
+  for(const match of source.matchAll(price)){
+   const fraction=[match[2],match[3]].filter(Boolean).map(v=>toNumber(v)).join('');
+   draft(source.slice(cursor,match.index),Math.round((toNumber(match[1])+(fraction?Number('0.'+fraction):0))*100)/100);
+   cursor=match.index+match[0].length;
+  }
+  const rest=source.slice(cursor).replace(/^[，,。；;\s]+|[，,。；;\s]+$/g,'');
+  if(rest){
+   if(drafts.length && /^的/.test(rest)){const last=drafts.pop();draft(last.name+rest,last.amount);}
+   else draft(rest,'');
+  }
+  return drafts;
  }
  function field(box,label,type,value){
   const wrap=document.createElement('label'), el=document.createElement(type==='category'?'select':'input');
@@ -1170,28 +1200,78 @@ $('#delete-entry').onclick=async()=>{
   el.required=true;el.value=value??'';wrap.append(el);box.append(wrap);return el;
  }
  function summary(){const active=rows.filter(r=>!r.done);save.hidden=!active.length;save.textContent='记入 '+active.length+' 笔';panel.querySelector('footer span').textContent=active.length?'合计 '+money(active.reduce((s,r)=>s+Math.round(Number(r.amount.value||0)*100),0)):'';}
+ const original=$('#voice-original'), revise=$('#revise-voice'), engine=$('#voice-engine');
+ function reviewMode(review){
+  original.hidden=!review;original.textContent=input.value;input.hidden=review;input.style.display=review?'none':'';
+  revise.hidden=!review;panel.querySelector('.voice-tools').hidden=review;
+ }
+ revise.onclick=()=>{draw([]);input.focus();};
  function draw(items){
-  list.replaceChildren();rows=items.map(item=>{
-   const box=document.createElement('fieldset');list.append(box);
-   return {box,id:crypto.randomUUID(),mutation:crypto.randomUUID(),name:field(box,'项目','text',item.name),date:field(box,'日期','date',item.date),amount:field(box,'金额（元）','number',item.amount),category:field(box,'分类','category',item.category)};
+  list.replaceChildren();reviewMode(items.length>0);
+  rows=items.map(item=>{
+   const box=document.createElement('fieldset');box.className='draft-card';list.append(box);
+   const preview=document.createElement('button');preview.type='button';preview.className='draft-preview';box.append(preview);
+   const title=document.createElement('b'),meta=document.createElement('small'),price=document.createElement('strong');
+   preview.append(title,meta,price);
+   const fields=document.createElement('div');fields.className='draft-fields';box.append(fields);
+   const row={box,id:crypto.randomUUID(),mutation:crypto.randomUUID(),name:field(fields,'项目','text',item.name),date:field(fields,'日期','date',item.date),amount:field(fields,'金额（元）','number',item.amount),category:field(fields,'分类','category',item.category)};
+   function paint(){title.textContent=row.name.value||'待补项目';meta.textContent=row.date.value+' · '+categories[row.category.value]+'  ✎';price.textContent=row.amount.value?money(Math.round(Number(row.amount.value)*100)):'待补金额';}
+   fields.hidden=!!item.amount&&!!item.date;paint();fields.oninput=paint;
+   preview.onclick=()=>{fields.hidden=!fields.hidden;preview.setAttribute('aria-expanded',String(!fields.hidden));};return row;
   });summary();
  }
- function lock(value){busy=value;parse.disabled=value;mic.disabled=value||!Speech;save.disabled=value;input.disabled=value;panel.querySelector('.dialoghead button').disabled=value;}
+ function lock(value){busy=value;revise.disabled=value;engine.disabled=value;parse.disabled=value;mic.disabled=value;save.disabled=value;input.disabled=value;panel.querySelector('.dialoghead button').disabled=value;}
  $('#voice-open').onclick=()=>{
   if(!cloudUser||book!=='mine'){showAccount();accountMessage('请登录并选择我的账本');return;}
   lock(false);owner=cloudUser.id;today=new Date();input.value='';draw([]);panel.showModal();status.textContent=Speech?'可以连续说多笔，或直接输入文字。':'可以使用键盘听写或输入文字。';mic.disabled=!Speech;
-  if(Speech)mic.click();
+  mic.disabled=false;status.textContent='选好识别方式后开始录音，也可以直接输入。';
  };
- mic.onclick=()=>{
+ mic.onclick=async()=>{
+  if(engine.value==="device"){await localMic();return;}
   if(recognition){recognition.stop();return;}
+  if(!Speech){status.textContent='此浏览器未提供系统听写，请选择 Whisper 或输入文字。';return;}
   const rec=new Speech();recognition=rec;rec.lang='zh-CN';rec.continuous=true;rec.interimResults=true;
   const prefix=input.value;rec.onresult=e=>{input.value=prefix+Array.from(e.results,r=>r[0].transcript).join('');};
   rec.onerror=()=>status.textContent='录音未完成，可重试或输入文字。';
   rec.onend=()=>{recognition=null;mic.textContent='继续录音';parse.disabled=false;if(panel.open&&input.value.trim())parse.click();};
   try{rec.start();mic.textContent='完成录音';parse.disabled=true;status.textContent='正在听…';}catch{recognition=null;status.textContent='请使用键盘听写或输入文字。';}
  };
+ let recorder, pipelinePromise, timer, captureId=0;
+ async function localMic(){
+  if(recorder?.state==='recording'){recorder.stop();return;}
+  const id=++captureId;
+  let stream;mic.disabled=true;engine.disabled=true;parse.disabled=true;
+  try{
+   stream=await navigator.mediaDevices.getUserMedia({audio:true});
+   if(!panel.open||id!==captureId){stream.getTracks().forEach(t=>t.stop());return;}
+   const capture=new MediaRecorder(stream), chunks=[];recorder=capture;
+   capture.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+   capture.onstop=async()=>{
+    clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());recorder=null;
+    if(id!==captureId||!panel.open)return;
+    lock(true);mic.textContent='开始录音';status.textContent='正在设备上识别，首次使用需要下载 Whisper 模型…';
+    try{
+     const audio=new AudioContext();
+     let decoded;
+     try{decoded=await audio.decodeAudioData(await new Blob(chunks,{type:capture.mimeType}).arrayBuffer());}finally{await audio.close();}
+     const offline=new OfflineAudioContext(1,Math.ceil(decoded.duration*16000),16000);
+     const source=offline.createBufferSource();source.buffer=decoded;source.connect(offline.destination);source.start();
+     const samples=(await offline.startRendering()).getChannelData(0);
+     pipelinePromise??=import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js').then(({pipeline,env})=>{
+      env.allowLocalModels=false;env.backends.onnx.wasm.numThreads=1;
+      return pipeline('automatic-speech-recognition','onnx-community/whisper-small',{dtype:'q8',device:'wasm'});
+     }).catch(error=>{pipelinePromise=null;throw error;});
+     const transcribe=await pipelinePromise;
+     const result=await transcribe(samples,{language:'chinese',task:'transcribe',chunk_length_s:30,stride_length_s:5});
+     if(!result.text.trim())throw Error();
+     input.value+=result.text.trim();lock(false);parse.click();
+    }catch{lock(false);status.textContent='设备识别未完成，可切换浏览器听写或输入原话。';}
+   };
+   capture.start();mic.disabled=false;mic.textContent='完成录音';status.textContent='正在录音…';timer=setTimeout(()=>{if(capture.state==='recording')capture.stop();},90000);
+  }catch{stream?.getTracks().forEach(t=>t.stop());lock(false);status.textContent='无法录音，请检查麦克风权限或输入原话。';}
+ }
  panel.querySelector('.dialoghead button').onclick=()=>panel.close();
- panel.oncancel=e=>{if(busy)e.preventDefault();};panel.onclose=()=>recognition?.abort();
+ panel.oncancel=e=>{if(busy)e.preventDefault();};panel.onclose=()=>{captureId++;clearTimeout(timer);if(recorder?.state==='recording')recorder.stop();recognition?.abort();mic.textContent='开始录音';};
  list.oninput=summary;
  parse.onclick=async()=>{
   if(!input.value.trim())return;
@@ -1201,14 +1281,14 @@ $('#delete-entry').onclick=async()=>{
    if(window.LanguageModel && await LanguageModel.availability(options)==='available'){
     session=await LanguageModel.create(options);
     const result=await session.prompt('今天是'+relative(0)+'。拆分下面的中文支出，返回纯JSON数组，每项含name,date(YYYY-MM-DD),amount(元，未知用null),category(数字索引，对应'+categories.join('、')+')。描述：'+input.value);
-    const parsed=JSON.parse(result.replace(/^```(?:json)?\s*|\s*```$/g,''));if(Array.isArray(parsed)&&parsed.length&&parsed.every(i=>i&&typeof i.name==='string')){items=parsed;usedAI=true;}
+    const parsed=JSON.parse(result.replace(/^```(?:json)?\s*|\s*```$/g,''));if(Array.isArray(parsed)&&parsed.length&&parsed.every(i=>i&&typeof i.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(i.date)&&Number.isInteger(i.category)&&i.category>=0&&i.category<6&&(i.amount===null||(Number.isFinite(i.amount)&&i.amount>0)))){items=parsed;usedAI=true;}
    }
   }catch{}finally{session?.destroy();}
   draw(items||localDraft(input.value));status.textContent=(usedAI?'AI 已整理':'已按本地规则初步整理')+'，请核对日期、金额和分类。';lock(false);
  };
  save.onclick=async()=>{
   const active=rows.filter(r=>!r.done);
-  for(const row of active)for(const el of [row.name,row.date,row.amount,row.category])if(!el.reportValidity())return;
+  for(const row of active)for(const el of [row.name,row.date,row.amount,row.category])if(!el.checkValidity()){el.closest('.draft-fields').hidden=false;el.reportValidity();return;}
   lock(true);active.forEach(r=>r.box.disabled=true);
   try{
    for(const r of active){
@@ -1218,6 +1298,6 @@ $('#delete-entry').onclick=async()=>{
    }
    panel.close();await refreshCloud();render();
   }catch{status.textContent='保存未完成，请重试剩余记录。';parse.disabled=true;}
-  finally{summary();lock(false);if(rows.some(r=>r.done)||panel.open){parse.disabled=true;mic.disabled=true;input.disabled=true;}}
+  finally{summary();lock(false);if(rows.some(r=>r.done)||panel.open){revise.disabled=true;parse.disabled=true;mic.disabled=true;input.disabled=true;}}
  };
 })();</script></body></html>
