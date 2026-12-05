@@ -610,7 +610,7 @@ function openEntry(index = null) {
  const record = index === null ? null : ledgerEntries()[index];
  editingRecord = record ? {...record} : null;
  $('#delete-entry').hidden=!record;
- $('#delete-entry').textContent='删除';
+ setDeleteConfirmation(false);
  entryId = record?.id || crypto.randomUUID();
  pendingMutation = null;
  $('.dialoghead h2').textContent = record ? '修改支出' : '记一笔';
@@ -626,6 +626,7 @@ $('#addday').onclick = () => openEntry();
 $('#close').onclick = () => dialog.close();
 form.onsubmit = async event => {
  event.preventDefault();
+ if ($('#delete-entry').textContent === '确认删除') return;
  if(book === 'mine' && !cloudUser){$('#error').textContent='请先登录后再保存';return;}
  if (!form.reportValidity()) return;
  const fields = new FormData(form);
@@ -1124,10 +1125,18 @@ document.querySelector('#logout-proceed').onclick=async()=>{
  finally{logoutBusy=false;buttons.forEach(button=>button.disabled=false);}
 };
 </script><script>
+function setDeleteConfirmation(active) {
+ const primary = form.querySelector('.entry-actions .primary');
+ primary.type = active ? 'button' : 'submit';
+ primary.textContent = active ? '取消' : '保存';
+ primary.onclick = active ? () => setDeleteConfirmation(false) : null;
+ $('#delete-entry').textContent = active ? '确认删除' : '删除';
+ $('#error').textContent = '';
+}
 $('#delete-entry').onclick=async()=>{
  if(!editingRecord||cloudSaving)return;
  const button=$('#delete-entry');
- if(button.textContent==='删除'){button.textContent='确认删除';$('#error').textContent='确定删除这笔支出？再次点击确认删除。';return;}
+ if(button.textContent==='删除'){setDeleteConfirmation(true);form.querySelector('.entry-actions .primary').focus();return;}
  const record={...editingRecord}, targetBook=book, account=cloudUser?.id;
  cloudSaving=true;refreshSequence++;
  form.querySelectorAll('button').forEach(b=>b.disabled=true);
