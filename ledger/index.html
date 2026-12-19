@@ -845,12 +845,47 @@ html[data-design=cards] .entry-footer button{border-radius:var(--ds-radius-butto
  .entry-scroll label:not(.category),.entry-scroll .categories{margin-bottom:12px}
 }
 html[data-design=cards] :is(#entry-dialog,#shortcut-editor,#shortcut-library){--muted:var(--fg-muted);--soft:var(--subtle)}
+/* Same optical center and tap targets for dialog titles and actions. */
+dialog .dialoghead{display:flex;align-items:center;gap:8px}
+dialog .dialoghead h2{margin:0 auto 0 0;min-width:0;line-height:1.35;overflow-wrap:anywhere}
+dialog .dialoghead button[aria-label="关闭"],#entry-dialog .dialoghead #ask-delete{
+ display:grid;place-items:center;flex:none;width:36px;height:36px;
+ margin:0;padding:0;border-radius:50%;line-height:1;color:var(--muted)
+}
+dialog .dialoghead button[aria-label="关闭"]{margin-right:-7px}
+#entry-dialog .dialoghead{gap:5px}
+#entry-dialog .dialoghead #ask-delete{color:var(--danger)}
+#entry-dialog #ask-delete:hover{background:color-mix(in srgb,var(--danger) 9%,transparent)}
+dialog .dialoghead button svg{display:block;pointer-events:none;width:20px;height:20px}
+#ask-delete svg{width:18px;height:18px}
+dialog .dialoghead button[aria-label="关闭"]:hover{color:var(--ink);background:var(--soft)}
+#shortcut-library .order-head{display:flex;align-items:center;justify-content:space-between;margin:12px 0 5px;min-height:28px}
+#shortcut-library .order-head h3{margin:0}
+#shortcut-library .order-head button{padding:6px 0 6px 12px}
+#shortcut-library .chips{margin:0 0 12px}
+#shortcut-library .sort-help{margin:6px 0 12px;color:var(--muted);font-size:13px}
+#shortcut-library .entry-footer small:not(:empty){display:block;color:var(--danger);margin-bottom:8px}
+.sort-rows{margin:0;padding:0;list-style:none;user-select:none;-webkit-user-select:none}
+.sort-rows li{display:flex;align-items:center;gap:6px;min-height:52px;border-bottom:1px solid var(--line)}
+.sort-label{flex:1;overflow-wrap:anywhere;font-size:14px}
+.sort-rows svg{display:block;width:20px;height:20px;pointer-events:none}
+.sort-grip,.sort-rows button{display:grid;place-items:center;flex:none;width:36px;height:38px;border-radius:10px;padding:0}
+.sort-grip{margin-left:-6px;cursor:grab;color:var(--muted);touch-action:none}
+.sort-rows li.moving{background:var(--soft);border-radius:10px;color:var(--link)}
+.sort-rows li.moving .sort-grip{cursor:grabbing}
+.sort-rows button:hover:not(:disabled){background:var(--soft)}
+.sort-rows button:disabled{cursor:default;opacity:.22}
+.sort-rows .move-down svg{transform:rotate(180deg)}
+@media(pointer:coarse){.sort-grip,.sort-rows button{width:42px;height:44px}}
+dialog .dialoghead h2[tabindex="-1"]:focus{outline:none}
+#voice .dialoghead button{padding:0}
+html[data-design=cards] dialog .dialoghead button[aria-label="关闭"]{color:var(--fg-muted)}
 </style></head><body><header><div class="nav"><div class="brand-stack"><b class="brand"><span class="mark" aria-hidden="true"><img src="/evening-routine/ledger/favicon.svg?v=3" width="30" height="30" alt=""></span>日账</b></div><span class="divider"></span><div class="book-stack"><select id="book" aria-label="选择账本"><option value="demo">示例账本</option><option value="mine">我的账本</option></select><div class="syncbar"><button id="import-local" hidden></button><span id="sync-status" role="status">登录后同步</span></div></div><div class="nav-account"><p class="nav-quote">一粥一饭，当思来处不易。</p><button id="account" class="account-button" type="button" aria-label="登录同步" title="登录同步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></button></div></div><section id="profile-menu" hidden aria-label="账户菜单"><div class="profile-identity"><span id="profile-avatar" aria-hidden="true"></span><div><strong id="profile-name"></strong><small id="profile-email"></small></div></div><div class="journey" title="累计有支出记录的日期，不要求连续"><div class="journey-label"><span>累计记账</span><small id="journey-scope"></small></div><div class="journey-value"><strong id="journey-days">0</strong><span>天</span></div></div><button id="theme-toggle" type="button" aria-haspopup="dialog"><span class="theme-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>切换主题</span><span aria-hidden="true">›</span></button><button id="profile-auth" type="button">登录同步</button><p id="profile-message" role="status"></p></section></header><main><div class="layout"><div class="calendar-column"><section class="calendar"><div class="monthbar"><h2 id="month"></h2><div class="controls"><button id="prev" aria-label="上个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14 6 8 12 14 18"/></svg></button><button id="today">今天</button><button id="next" aria-label="下个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 6 16 12 10 18"/></svg></button></div></div><section id="budget-panel" aria-label="月度预算" hidden><div class="budget-top"><h3>月度预算</h3><button id="budget-eye" type="button">显示金额</button><button id="budget-edit" type="button">设置预算</button></div><dl><div><dt>计划支出</dt><dd id="budget-plan">—</dd></div><div><dt>当前支出</dt><dd id="budget-spent">—</dd></div><div><dt id="balance-label">还可支出</dt><dd id="budget-left">—</dd></div></dl><progress id="budget-progress" aria-label="预算使用进度" hidden></progress><small id="budget-note" role="status"></small></section><div class="week"></div><div id="grid"></div></section><section class="category-panel"><h2>本月支出&amp;占比</h2><footer><div><small>本月支出</small><b id="total"></b></div><div><small>日均支出</small><b id="avg"></b></div><div class="spark" aria-hidden="true"></div><button id="summary-visibility" type="button" aria-label="显示本月和日均支出" aria-pressed="false" title="显示金额"></button></footer><div id="category-breakdown"></div></section></div><div class="sidebar"><aside><div class="eyebrow"><i></i> 当日明细</div><div class="datehead"><h2 id="date"></h2><small id="weekday"></small></div><div class="sum"><small>当日支出</small><b id="daytotal"></b></div><div class="listhead">支出记录 <span id="count"></span></div><div id="records"></div><div class="entry-actions"><button class="primary" id="addday">＋ 记一笔</button><button id="voice-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:middle"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg> 语音记账</button></div></aside></div><section id="category-dialog" aria-label="分类支出明细"><div class="dialoghead"><h2>分类明细</h2></div><div id="category-tabs"></div><div id="category-items"></div></section></div><section id="monthly-review" class="category-panel"><div class="chips"><h2>月度消费回顾</h2><button id="review-prev" aria-label="上一月">‹</button><b id="review-month"></b><button id="review-next" aria-label="下一月">›</button><button id="review-eye"></button></div><div id="review-grid"></div><div class="chips"><button id="tag-filter">标签统计</button><button id="missing"></button><button id="organize">整理历史账单</button><button id="manage-tags">管理分类和标签</button><button id="undo-review" hidden>撤销上次批量修改</button></div><small>各项可重叠，未拆分的消费按整笔统计。固定支出以实际付款为准，分摊仅用于分析。</small></section></main><dialog id="entry-dialog" aria-labelledby="entry-title">
  <form>
   <div class="dialoghead">
    <h2 id="entry-title">记一笔</h2>
-   <button type="button" id="ask-delete" hidden>删除</button>
-   <button type="button" id="close" aria-label="关闭">×</button>
+   <button type="button" id="ask-delete" hidden aria-label="删除支出" title="删除支出"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></svg></button>
+   <button type="button" id="close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
   </div>
   <div class="entry-scroll">
    <label>日期<input name="date" type="date" required></label>
@@ -870,13 +905,13 @@ html[data-design=cards] :is(#entry-dialog,#shortcut-editor,#shortcut-library){--
  </form>
 </dialog>
 <dialog id="shortcut-library" aria-labelledby="library-title">
- <div class="dialoghead"><h2 id="library-title">管理快捷标签</h2><button type="button" aria-label="关闭">×</button></div>
+ <div class="dialoghead"><h2 id="library-title" tabindex="-1" autofocus>管理快捷标签</h2><button type="button" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
  <div class="entry-scroll"></div>
  <div class="entry-footer"><button class="primary" type="button">＋ 新增标签</button></div>
 </dialog>
 <dialog id="shortcut-editor" aria-labelledby="shortcut-title">
  <form>
-  <div class="dialoghead"><h2 id="shortcut-title">新增标签</h2><button type="button" aria-label="关闭">×</button></div>
+  <div class="dialoghead"><h2 id="shortcut-title">新增标签</h2><button type="button" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <div class="entry-scroll">
    <label>标签名称<input name="title" maxlength="16" autocomplete="off" required></label>
    <fieldset class="categories"><legend>所属分类</legend><div class="chips"></div></fieldset>
@@ -888,13 +923,21 @@ html[data-design=cards] :is(#entry-dialog,#shortcut-editor,#shortcut-library){--
   </div></div>
  </form>
 </dialog>
-<dialog id="theme-settings" aria-labelledby="theme-title"><div class="dialoghead"><h2 id="theme-title">切换主题</h2><button aria-label="关闭" type="button">×</button></div><div class="theme-row"><label for="theme-dark">深色模式</label><input id="theme-dark" type="checkbox" role="switch"></div><div class="theme-row"><label for="design-choice">设计风格</label><select id="design-choice"><option value="classic">日账经典</option><option value="cards">Cards 卡片</option></select></div></dialog><dialog id="budget-dialog" aria-labelledby="budget-title"><div class="dialoghead"><h2 id="budget-title">设置月度预算</h2><button type="button" aria-label="关闭">×</button></div><form id="budget-form"><label>计划支出（元）<input name="limit" type="number" min="0" max="9999999999.99" step="0.01" required inputmode="decimal"></label><p role="status"></p><button class="primary">保存预算</button></form></dialog><dialog id="review-dialog"><div class="dialoghead"><h2 id="review-title"></h2><button id="review-close" aria-label="关闭">×</button></div><div id="review-body"></div></dialog><dialog id="account-dialog"><div class="dialoghead"><h2>云端账本</h2><button type="button" id="account-close" aria-label="关闭">×</button></div><form id="login-form"><label>邮箱<input name="email" type="email" autocomplete="email" required></label><label>密码<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><button class="primary" type="submit">登录</button><div class="auth-actions"><button id="signup" type="button">首次使用，注册账号</button><button id="reset-password" type="button">忘记密码</button></div></form><div id="signed-in" hidden><p id="account-email"></p><button id="logout" class="another">退出登录</button></div><form id="new-password" hidden><label>新密码<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><button class="primary">更新密码</button></form><p id="account-message" role="status"></p></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.81.1/dist/umd/supabase.js" crossorigin="anonymous" integrity="sha384-qmLe2vls59SnfpN2OJ/tjAASSNP+R7nmj+MyytoaCmVRjJbVGsUaFkxJW4jGpaqh"></script><script>const $=s=>document.querySelector(s);
+<dialog id="theme-settings" aria-labelledby="theme-title"><div class="dialoghead"><h2 id="theme-title">切换主题</h2><button aria-label="关闭" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div class="theme-row"><label for="theme-dark">深色模式</label><input id="theme-dark" type="checkbox" role="switch"></div><div class="theme-row"><label for="design-choice">设计风格</label><select id="design-choice"><option value="classic">日账经典</option><option value="cards">Cards 卡片</option></select></div></dialog><dialog id="budget-dialog" aria-labelledby="budget-title"><div class="dialoghead"><h2 id="budget-title">设置月度预算</h2><button type="button" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><form id="budget-form"><label>计划支出（元）<input name="limit" type="number" min="0" max="9999999999.99" step="0.01" required inputmode="decimal"></label><p role="status"></p><button class="primary">保存预算</button></form></dialog><dialog id="review-dialog"><div class="dialoghead"><h2 id="review-title"></h2><button id="review-close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><div id="review-body"></div></dialog><dialog id="account-dialog"><div class="dialoghead"><h2>云端账本</h2><button type="button" id="account-close" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><form id="login-form"><label>邮箱<input name="email" type="email" autocomplete="email" required></label><label>密码<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><button class="primary" type="submit">登录</button><div class="auth-actions"><button id="signup" type="button">首次使用，注册账号</button><button id="reset-password" type="button">忘记密码</button></div></form><div id="signed-in" hidden><p id="account-email"></p><button id="logout" class="another">退出登录</button></div><form id="new-password" hidden><label>新密码<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><button class="primary">更新密码</button></form><p id="account-message" role="status"></p></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.81.1/dist/umd/supabase.js" crossorigin="anonymous" integrity="sha384-qmLe2vls59SnfpN2OJ/tjAASSNP+R7nmj+MyytoaCmVRjJbVGsUaFkxJW4jGpaqh"></script><script>const $=s=>document.querySelector(s);
 const colors=['#f3f4f0','#e3efe5','#b5d5bf','#76ac8c','#285d46'];
 let summaryVisible = false;
-const categories=['餐饮','医疗','交通','购物','其它','娱乐','居住','通讯'];
+const categories=['餐饮','医疗','交通','购物','其它','娱乐','固定支出',null];
 // Display order is independent of persisted category IDs.
-const categoryOrder=[0,3,2,5,1,6,7,4];
+const categoryOrder=[0,3,2,5,1,6,4];
 const icons=['<path d="M5 3v6c0 3 5 3 5 0V3M7.5 3v18M18 21V3c-4 3-5 9 0 10"/>','<rect x="3" y="5" width="18" height="16" rx="4"/><path d="M9 5V3h6v2M12 9v8M8 13h8"/>','<rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 10h14M8 21l2-3m6 3-2-3M8 14h2m4 0h2"/>','<path d="M4 8h16l-1 13H5zM8 9V7a4 4 0 0 1 8 0v2"/>','<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12h8"/>','<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3zM7 5v14M17 5v14"/>'];
+// Keep slot 7 reserved so saved custom categories still start at 8.
+const fixedTopics=['住房','水电','通讯'];
+const legacyTopics=new Map([['房租','住房'],['水电燃气','水电'],['手机话费','通讯']]);
+function normalizeCategory(row){
+ if(row.c!==7)return row;
+ const info=row.info||{},tags=info.tags||[];
+ return {...row,c:6,info:{...info,tags:tags.some(t=>t==='通讯'||t==='手机话费')?tags:[...tags,'通讯']}};
+}
 const tints=Array(5).fill('#f3f3ef');
 const ink=Array(5).fill('#696962');
 const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -922,6 +965,7 @@ if (data.categoriesVersion !== 2) {
  }
  data.categoriesVersion = 2;
 }
+data.demo=data.demo.map(normalizeCategory);
 data.demo.forEach(r=>{r.id ||= crypto.randomUUID();});
 const save=()=>localStorage.setItem(storeKey,JSON.stringify({...data,book,selected:key(selected)}));
 let cloudUser = null;
@@ -1045,7 +1089,7 @@ function render(){
   row.firstChild.style.background = (tints[record.c]||tints[4]);
   row.firstChild.style.color = (ink[record.c]||ink[4]);
   row.querySelector('b').textContent = record.name;
-  row.querySelector('small').textContent = [categories[record.c],...fullTags(record).map(labelOf)].join(' · ');
+  row.querySelector('small').textContent = unique([categories[record.c],...fullTags(record).map(labelOf)]).join(' · ');
   row.lastChild.textContent = money(record.amount);
   row.onclick = () => openEntry(ledgerEntries().indexOf(record));
   $('#records').append(row);
@@ -1153,11 +1197,11 @@ const groups={
  消费对象:'自己 家人 爸爸 妈妈 朋友',
  消费场景:'朋友社交 朋友礼物 旅行 徒步 日常 跨城市',
  支出性质:'固定支出',
- 固定支出细分:'房租 手机话费 会员订阅 水电燃气',
+ 固定支出细分:'住房 水电 通讯 房租 手机话费 会员订阅 水电燃气',
  交通方式:'共享单车 地铁 公交 打车 高铁 飞机 其他交通',
  商户:'盒马 奥乐齐 小象超市 罗森 711 全家',其他:'快递'
 };
-const parents={爸爸:'家人',妈妈:'家人',咖啡:'饮品',奶茶:'饮品',果茶:'饮品',盒马:'超市',小象超市:'超市',奥乐齐:'超市',罗森:'便利店','711':'便利店',全家:'便利店'};
+const parents={...Object.fromEntries(legacyTopics),爸爸:'家人',妈妈:'家人',咖啡:'饮品',奶茶:'饮品',果茶:'饮品',盒马:'超市',小象超市:'超市',奥乐齐:'超市',罗森:'便利店','711':'便利店',全家:'便利店'};
 const baseTags=Object.values(groups).flatMap(s=>s.split(' '));
 let cloudConfig={},undoBatch=null;
 const config=()=>book==='mine'?cloudConfig:(data.reviewConfig||{});
@@ -1196,7 +1240,7 @@ function suggest(name){
  else if(/和朋友|跟朋友|朋友聚/.test(name))tags.push('朋友社交');
  if(/外卖/.test(name))tags.push('外卖');
  if(/网购|京东|淘宝/.test(name))tags.push('网购');
- for(const [pattern,t,k] of [[/话费/,'手机话费',7],[/房租/,'房租',6],[/订阅|续费会员/,'会员订阅',null],[/水电费|燃气费/,'水电燃气',6]]){
+ for(const [pattern,t,k] of [[/话费/,'手机话费',6],[/宽带费|通讯费/,'通讯',6],[/房租/,'房租',6],[/订阅|续费会员/,'会员订阅',null],[/水费|电费|燃气费/,'水电燃气',6]]){
   if(pattern.test(name)){tags.push('固定支出',t);c=k;}
  }
  for(const t of groups.交通方式.split(' ')){
@@ -1218,19 +1262,20 @@ function reviewData(entries,month,cut=31){
   if(!lines.has(title))lines.set(title,new Map());
   if(r)add(lines.get(title),r,v);
  }
- [meals,['饮品','零食'],['超市','便利店'],['实际支付','分摊成本'],[...modes,'日常交通','跨城市出行','场景待确认'],['爸爸','妈妈','其他家庭共同支出'],['社交餐饮','社交娱乐','社交交通','其他社交消费']].forEach((names,i)=>names.forEach(n=>line(i,n)));
+ [meals,['饮品','零食'],['超市','便利店'],['实际支付','分摊成本',...fixedTopics],[...modes,'日常交通','跨城市出行','场景待确认'],['爸爸','妈妈','其他家庭共同支出'],['社交餐饮','社交娱乐','社交交通','其他社交消费']].forEach((names,i)=>names.forEach(n=>line(i,n)));
  for(const r of entries){
   const info=r.info||{},paid=monthOf(r.date),current=paid===month&&+r.date.slice(-2)<=cut;
   const parts=info.parts?.length?info.parts:[{amount:r.amount,tags:[]}];
   let familyUsed=0;
   for(const part of parts){
-   const ts=expand([...(info.tags||[]),...part.tags]),has=t=>ts.includes(t),v=part.amount;
+   const ts=tagsFor(r,part.tags),has=t=>ts.includes(t),v=part.amount;
    if(has('固定支出')){
     const n=info.months||1,start=info.start||paid;
     const k=(+month.slice(0,4)- +start.slice(0,4))*12+(+month.slice(5)- +start.slice(5));
     if(k>=0&&k<n)line(3,'分摊成本',r,Math.floor(v/n)+(k<v%n?1:0));
    }
    if(!current)continue;
+   if(has('固定支出'))for(const topic of fixedTopics.filter(has))line(3,topic,r,v);
    for(const t of ts){if(!tags.has(t))tags.set(t,new Map());add(tags.get(t),r,v);}
    [meals,['饮品','零食'],['超市','便利店'],['固定支出']].forEach((names,i)=>{
     if(!names.some(has))return;
@@ -1279,10 +1324,14 @@ function amountInput(cents,title){
 }
 const centsOf=n=>Math.round(Number(n.value)*100);
 const shown=v=>summaryVisible?money(v):'••••';
-const fullTags=r=>expand([...(r.info?.tags||[]),...(r.info?.parts||[]).flatMap(p=>p.tags)]);
+// The primary category is itself an explicit fixed expense selection.
+function tagsFor(r,extra=[]){
+ return expand([...(r.info?.tags||[]),...extra,...(r.c===6?['固定支出']:[])]);
+}
+const fullTags=r=>tagsFor(r,(r.info?.parts||[]).flatMap(p=>p.tags));
 function setCategories(){
  categories.splice(8,Infinity,...(config().categories||[]));
- categoryOrder.splice(0,Infinity,0,3,2,5,1,6,7,...categories.slice(8).map((_,i)=>i+8),4);
+ categoryOrder.splice(0,Infinity,0,3,2,5,1,6,...categories.slice(8).map((_,i)=>i+8),4);
  const current=$('#categories input:checked')?.value||'0';
  $('#categories').replaceChildren();
  for(const i of categoryOrder){
@@ -1344,7 +1393,7 @@ function shortcutList(picked) {
  const usage=new Map();
  for(const r of ledgerEntries()){
   if(r.date<start||r.date>=end)continue;
-  const tags=unique([...(r.info?.tags||[]),...(r.info?.parts||[]).flatMap(p=>p.tags||[])]);
+  const tags=unique([...(r.info?.tags||[]),...(r.info?.parts||[]).flatMap(p=>p.tags||[])].map(id=>legacyTopics.get(id)||id));
   for(const id of tags){
    const item=usage.get(id)||{count:0,last:'',byCategory:new Map()};
    item.count++;
@@ -1357,9 +1406,11 @@ function shortcutList(picked) {
  const list=[];
  for(const id of tagNames()){
   const pref=prefs.get(id),stats=usage.get(id);
-  if(pref?.hidden||(!stats&&!pref&&!picked.has(id)&&baseTags.includes(id)))continue;
+  if(legacyTopics.has(id)||id==='固定支出')continue;
+  if(pref?.hidden||(!fixedTopics.includes(id)&&!stats&&!pref&&!picked.has(id)&&baseTags.includes(id)))continue;
   const common=stats&&[...stats.byCategory].sort((a,b)=>b[1]-a[1])[0][0];
-  const c=pref?.c??common??4;
+  const group=pref?.c??(fixedTopics.includes(id)?6:common??4);
+  const c=group===7?6:group;
   list.push({id,name:pref?.alias||labelOf(id),c:categories[c]?c:4,count:stats?.count||0,last:stats?.last||''});
  }
  return list.sort((a,b)=>b.count-a.count||b.last.localeCompare(a.last));
@@ -1384,8 +1435,10 @@ function setupDetails(record){
   return true;
  }
  function chip(t){
+  const active=()=>[...picked].some(id=>(legacyTopics.get(id)||id)===t.id);
   const b=action(t.name,()=>{
-   if(picked.delete(t.id)){
+   if(active()){
+    for(const id of picked)if((legacyTopics.get(id)||id)===t.id)picked.delete(id);
     const part=inserted.get(t.id);
     if(part&&pieces().includes(part))memo.value=pieces().filter(s=>s!==part).join(' · ');
     inserted.delete(t.id);
@@ -1393,13 +1446,16 @@ function setupDetails(record){
     $('#error').textContent='备注最多 40 个字，请精简后再添加。';return;
    }
    $('#error').textContent='';
-   b.setAttribute('aria-pressed',String(picked.has(t.id)));
+   for(const button of host.querySelectorAll('[data-shortcut]')){
+    if(button.dataset.shortcut===t.id)button.setAttribute('aria-pressed',String(active()));
+   }
   });
-  b.setAttribute('aria-pressed',String(picked.has(t.id)));
+  b.dataset.shortcut=t.id;
+  b.setAttribute('aria-pressed',String(active()));
   return b;
  }
  function paint(){
-  const top=list.filter(t=>t.count).slice(0,3),rest=list.filter(t=>!top.includes(t));
+  const top=list.filter(t=>t.count).slice(0,3);
   const head=el('div',null,'shortcut-head');
   head.append(el('span',top.length?'最近常用':'快捷标签'),action('管理标签',()=>{drawLibrary();library.showModal();},'shortcut-link'));
   const quick=el('div',null,'chips'),add=action('＋ 自定义',()=>editTag(null,true),'shortcut-link');
@@ -1407,7 +1463,8 @@ function setupDetails(record){
   quick.append(...top.map(chip),add);
   const container=el('div',null,'shortcut-groups');
   for(const c of [current(),...categoryOrder.filter(c=>c!==current())]){
-   const items=rest.filter(t=>t.c===c);
+   // Recent items are also available in their group, in the user's own order.
+   const items=ordered(c);
    if(!items.length||(!more&&c!==current()))continue;
    const chips=el('div',null,'chips'),toggle=action(categories[c],()=>{
     if(opened.has(c))opened.delete(c);else opened.add(c);
@@ -1419,23 +1476,114 @@ function setupDetails(record){
   }
   host.replaceChildren(head,quick);
   if(container.children.length)host.append(container);
-  if(rest.some(t=>t.c!==current())){
+  if(list.some(t=>t.c!==current())){
    const expand=action(more?'收起其它分类':'查看其它分类',()=>{more=!more;paint();},'shortcut-link');
    expand.setAttribute('aria-expanded',String(more));host.append(expand);
   }
  }
+ // The top row remains frequency based. Explicit order applies within each group.
+ function ordered(c){
+  const ids=config().shortcutOrder?.[c]??(c===0?['早餐','午餐','晚餐']:c===6?fixedTopics:[]);
+  const rank=t=>ids.includes(t.id)?ids.indexOf(t.id):Infinity;
+  return list.filter(t=>t.c===c).sort((a,b)=>rank(a)-rank(b));
+ }
+ const body=library.querySelector('.entry-scroll'),footer=library.querySelector('.entry-footer');
+ const addButton=footer.querySelector('.primary');
+ let previousScroll=0;
  function drawLibrary(){
-  const body=library.querySelector('.entry-scroll');
-  body.replaceChildren();
+  $('#library-title').textContent='管理快捷标签';
+  body.replaceChildren();footer.replaceChildren(addButton);
   for(const c of categoryOrder){
-   const items=list.filter(t=>t.c===c);
+   const items=ordered(c);
    if(!items.length)continue;
-   const row=el('div',null,'chips');
+   const row=el('div',null,'chips'),head=el('div',null,'order-head');
+   head.append(el('h3',categories[c]));
+   if(items.length>1){
+    const sort=action('排序',()=>sortGroup(c),'shortcut-link');
+    sort.setAttribute('aria-label','调整'+categories[c]+'标签顺序');head.append(sort);
+   }
    row.append(...items.map(t=>action(t.name,()=>editTag(t,false))));
-   body.append(el('h3',categories[c]),row);
+   body.append(head,row);
   }
   if(!list.length)body.append(el('p','还没有快捷标签。','empty'));
  }
+ function sortGroup(c){
+  previousScroll=body.scrollTop;
+  const items=ordered(c);
+  const rows=el('ol',null,'sort-rows'),message=el('small'),buttons=el('div',null,'entry-actions');
+  message.setAttribute('role','status');
+  const back=()=>{drawLibrary();body.scrollTop=previousScroll;};
+  const saveOrder=action('保存',async()=>{
+   if(busy)return;
+   const ids=Array.from(rows.children,row=>row.dataset.id);
+   const cfg=config(),prior=cfg.shortcutOrder?.[c]||[];
+   const order=[...ids,...prior.filter(id=>!ids.includes(id))];
+   busy=true;library.inert=true;
+   try{
+    await saveConfig({...cfg,shortcutOrder:{...cfg.shortcutOrder,[c]:order}});
+    if(library.open){paint();back();}
+   }catch(error){message.textContent=error.message;}
+   finally{busy=false;library.inert=false;}
+  },'primary');
+  $('#library-title').textContent=categories[c]+'标签排序';
+  buttons.append(action('取消',back,'entry-outline'),saveOrder);
+  footer.replaceChildren(message,buttons);
+  body.replaceChildren(el('p','拖动左侧手柄，或点箭头调整顺序。','sort-help'),rows);
+  body.scrollTop=0;
+  function sync(){
+   for(const row of rows.children){
+    row.querySelector('.move-up').disabled=!row.previousElementSibling;
+    row.querySelector('.move-down').disabled=!row.nextElementSibling;
+   }
+  }
+  function move(row,down){
+   const neighbor=down?row.nextElementSibling:row.previousElementSibling;
+   if(!neighbor)return;
+   if(down)rows.insertBefore(neighbor,row);else rows.insertBefore(row,neighbor);
+   sync();
+   row.querySelector(down?'.move-down:not(:disabled)':'.move-up:not(:disabled)')?.focus({preventScroll:true});
+   if(!row.contains(document.activeElement))row.querySelector('button:not(:disabled)').focus({preventScroll:true});
+   row.scrollIntoView({block:'nearest'});
+  }
+  for(const t of items){
+   const row=el('li'),grip=el('span',null,'sort-grip');
+   row.dataset.id=t.id;grip.setAttribute('aria-hidden','true');
+   grip.innerHTML='<svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4h2v2H6zm6 0h2v2h-2zM6 9h2v2H6zm6 0h2v2h-2zM6 14h2v2H6zm6 0h2v2h-2z"/></svg>';
+   row.append(grip,el('span',t.name,'sort-label'));
+   for(const down of [false,true]){
+    const b=action('',()=>move(row,down),down?'move-down':'move-up');
+    b.setAttribute('aria-label',(down?'下移':'上移')+t.name);
+    b.innerHTML='<svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 7.5l5 5"/></svg>';
+    row.append(b);
+   }
+   grip.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    e.preventDefault();
+    const start=row.nextElementSibling;
+    rows.setPointerCapture(e.pointerId);row.classList.add('moving');
+    rows.onpointermove=event=>{
+     if(event.pointerId!==e.pointerId)return;
+     const y=event.clientY,rect=body.getBoundingClientRect();
+     if(y<rect.top+32)body.scrollTop-=12;
+     if(y>rect.bottom-32)body.scrollTop+=12;
+     const after=Array.from(rows.children).find(other=>{
+      const bounds=other.getBoundingClientRect();
+      return other!==row&&y<bounds.top+bounds.height/2;
+     })||null;
+     if(after!==row.nextElementSibling)rows.insertBefore(row,after);
+     sync();
+    };
+    rows.onlostpointercapture=()=>{
+     rows.onpointermove=rows.onpointercancel=rows.onlostpointercapture=null;
+     row.classList.remove('moving');sync();
+    };
+    rows.onpointercancel=()=>rows.insertBefore(row,start);
+   };
+   rows.append(row);
+  }
+  sync();
+ }
+ library.oncancel=e=>{if(busy)e.preventDefault();};
  function editTag(item,quick){
   const field=edit.elements.namedItem('title'),drop=$('#drop-shortcut'),error=edit.querySelector('small');
   const submit=edit.querySelector('.primary'),cancel=edit.querySelector('.entry-outline');
@@ -1464,6 +1612,9 @@ function setupDetails(record){
    const same=tagNames().find(id=>labelOf(id)===name);
    const id=item?.id||same||crypto.randomUUID();
    if(!deleting){
+    if(same==='固定支出'||legacyTopics.has(same)){
+     error.textContent='请直接使用「'+(legacyTopics.get(same)||'固定支出')+'」'+(legacyTopics.has(same)?'标签。':'分类。');return;
+    }
     if(!name||name.includes('·')){error.textContent='请输入不含间隔号的标签名。';return;}
     if((same&&same!==id)||list.some(t=>t.id!==item?.id&&(t.name===name||t.id===id))){
      error.textContent='已有同名标签。';return;
@@ -1491,8 +1642,8 @@ function setupDetails(record){
  }
  editor.oncancel=e=>{if(busy)e.preventDefault();};
  editor.querySelector('.dialoghead button').onclick=()=>editor.close();
- library.querySelector('.dialoghead button').onclick=()=>library.close();
- library.querySelector('.primary').onclick=()=>editTag(null,false);
+ library.querySelector('.dialoghead button').onclick=()=>{if(!busy)library.close();};
+ addButton.onclick=()=>editTag(null,false);
  $('#categories').onchange=()=>{opened=new Set([current()]);more=false;paint();};
  memo.oninput=()=>{
   for(const [id,part] of inserted)if(!pieces().includes(part)){
@@ -1564,7 +1715,7 @@ function reviewMonth(prefix){
    for(const r of entries.filter(r=>monthOf(r.date)===prefix)){
     const parts=r.info?.parts?.length?r.info.parts:[{amount:r.amount,tags:[]}];
     const value=parts.reduce((s,p)=>{
-     const tags=expand([...(r.info?.tags||[]),...p.tags]);
+     const tags=tagsFor(r,p.tags);
      return s+(!wanted.length||wanted[mode.value==='all'?'every':'some'](t=>tags.includes(t))?p.amount:0);
     },0);
     if(value)map.set(r.id,value);
@@ -1698,7 +1849,7 @@ function renderCategories(prefix, total) {
   .filter(row => row.date.startsWith(prefix + '-') && row.c === index)
   .reduce((sum, row) => sum + row.amount, 0));
  const pie = document.createElement('div');
- pie.className = 'category-chart';pie.style.gridRow='1 / span '+categories.length;
+ pie.className = 'category-chart';pie.style.gridRow='1 / span '+categoryOrder.length;
  const ns = 'http://www.w3.org/2000/svg';
  const svg = document.createElementNS(ns,'svg');
  svg.setAttribute('viewBox','0 0 400 340');
@@ -1867,8 +2018,8 @@ function describeError(error) {
  return '连接失败，请检查网络后重试';
 }
 function fromCloud(row) {
- return {id: row.id, date: row.date, name: row.name, amount: Number(row.amount),
-  c: row.category, revision: row.revision,info:row.info||row.ledger_details?.info||row.ledger_details?.[0]?.info||{}};
+ return normalizeCategory({id: row.id, date: row.date, name: row.name, amount: Number(row.amount),
+  c: row.category, revision: row.revision,info:row.info||row.ledger_details?.info||row.ledger_details?.[0]?.info||{}});
 }
 function updateImportButton() {
  $('#import-local').hidden = true;
@@ -2178,7 +2329,7 @@ $('#delete-entry').onclick=async()=>{
  }catch(error){$('#error').textContent=error?.message?.includes('ENTRY_CONFLICT')?'这笔记录已在其他设备修改，请重新打开后再删除。':'删除失败，请重试';}
  finally{cloudSaving=false;form.querySelectorAll('button').forEach(b=>b.disabled=false);}
 };
-</script><dialog id="voice" aria-labelledby="voice-title"><div class="dialoghead"><h2 id="voice-title">语音记账</h2><button type="button" aria-label="关闭">×</button></div><textarea aria-label="账单描述" placeholder="昨天快递费二十三块九，罗森烤肠五块"></textarea><div id="voice-original" hidden></div><div class="voice-tools"><select aria-label="识别方式" id="voice-engine"><option value="device">Whisper 中文（首次约 250 MB）</option><option value="system">浏览器听写</option></select><button id="mic">开始录音</button><button id="parse-bills">整理账单</button></div><button id="revise-voice" hidden>修改原话</button><p role="status"></p><section></section><footer><span></span><button class="primary" id="save-bills" hidden>记入账本</button></footer></dialog><script>(() => {
+</script><dialog id="voice" aria-labelledby="voice-title"><div class="dialoghead"><h2 id="voice-title">语音记账</h2><button type="button" aria-label="关闭"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div><textarea aria-label="账单描述" placeholder="昨天快递费二十三块九，罗森烤肠五块"></textarea><div id="voice-original" hidden></div><div class="voice-tools"><select aria-label="识别方式" id="voice-engine"><option value="device">Whisper 中文（首次约 250 MB）</option><option value="system">浏览器听写</option></select><button id="mic">开始录音</button><button id="parse-bills">整理账单</button></div><button id="revise-voice" hidden>修改原话</button><p role="status"></p><section></section><footer><span></span><button class="primary" id="save-bills" hidden>记入账本</button></footer></dialog><script>(() => {
  const panel = $('#voice'), mic = $('#mic'), parse = $('#parse-bills'), save = $('#save-bills');
  const input = panel.querySelector('textarea'), status = panel.querySelector('p'), list = panel.querySelector('section');
  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2225,7 +2376,7 @@ $('#delete-entry').onclick=async()=>{
  function field(box,label,type,value){
   const wrap=document.createElement('label'), el=document.createElement(type==='category'?'select':'input');
   wrap.textContent=label;
-  if(type==='category')categories.forEach((v,i)=>el.add(new Option(v,i)));
+  if(type==='category')categoryOrder.forEach(i=>el.add(new Option(categories[i],i)));
   else el.type=type;
   if(type==='text')el.maxLength=40;
   if(type==='number'){el.min='.01';el.step='.01';el.max='99999999';}
@@ -2247,7 +2398,8 @@ $('#delete-entry').onclick=async()=>{
    preview.append(title,meta,price);
    const fields=document.createElement('div');fields.className='draft-fields';box.append(fields);
    const row={box,id:crypto.randomUUID(),mutation:crypto.randomUUID(),name:field(fields,'项目','text',item.name),date:field(fields,'日期','date',item.date),amount:field(fields,'金额（元）','number',item.amount),category:field(fields,'分类','category',item.category)};
-   const voiceTags=picker([],false);voiceTags.recommend(suggest(item.name).tags);
+   const recommended=suggest(item.name).tags;
+   const voiceTags=picker([],false);voiceTags.recommend(item.category===6?unique([...recommended,...fixedTopics]):recommended);
    row.tagPicker=voiceTags;voiceTags.root.style.gridColumn='1/-1';fields.append(voiceTags.root);
    function paint(){title.textContent=row.name.value||'待补项目';meta.textContent=row.date.value+' · '+categories[row.category.value]+'  ✎';price.textContent=row.amount.value?money(Math.round(Number(row.amount.value)*100)):'待补金额';}
    fields.hidden=!!item.amount&&!!item.date;paint();fields.oninput=paint;
@@ -2314,8 +2466,8 @@ $('#delete-entry').onclick=async()=>{
    const options={expectedInputs:[{type:'text',languages:['zh']}],expectedOutputs:[{type:'text',languages:['zh']}]};
    if(window.LanguageModel && await LanguageModel.availability(options)==='available'){
     session=await LanguageModel.create(options);
-    const result=await session.prompt('今天是'+relative(0)+'。拆分下面的中文支出，返回纯JSON数组，每项含name,date(YYYY-MM-DD),amount(元，未知用null),category(数字索引，对应'+categories.join('、')+')。描述：'+input.value);
-    const parsed=JSON.parse(result.replace(/^```(?:json)?\s*|\s*```$/g,''));if(Array.isArray(parsed)&&parsed.length&&parsed.every(i=>i&&typeof i.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(i.date)&&Number.isInteger(i.category)&&i.category>=0&&i.category<categories.length&&(i.amount===null||(Number.isFinite(i.amount)&&i.amount>0)))){items=parsed;usedAI=true;}
+    const result=await session.prompt('今天是'+relative(0)+'。拆分下面的中文支出，返回纯JSON数组，每项含name,date(YYYY-MM-DD),amount(元，未知用null),category(数字索引，对应'+categoryOrder.map(i=>i+'='+categories[i]).join('、')+')。描述：'+input.value);
+    const parsed=JSON.parse(result.replace(/^```(?:json)?\s*|\s*```$/g,''));if(Array.isArray(parsed)&&parsed.length&&parsed.every(i=>i&&typeof i.name==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(i.date)&&Number.isInteger(i.category)&&categoryOrder.includes(i.category)&&(i.amount===null||(Number.isFinite(i.amount)&&i.amount>0)))){items=parsed;usedAI=true;}
    }
   }catch{}finally{session?.destroy();}
   draw(items||localDraft(input.value));status.textContent=(usedAI?'AI 已整理':'已按本地规则初步整理')+'，请核对日期、金额和分类。';lock(false);
