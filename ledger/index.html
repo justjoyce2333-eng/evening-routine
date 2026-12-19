@@ -207,7 +207,6 @@ button:disabled {opacity:.5;cursor:wait}
 #category-dialog[open] {display:flex;flex-direction:column}
 #category-tabs {flex-shrink:0}
 #category-items {max-height:none;min-height:0;flex:1;overflow:auto}
-#category-summary {color:var(--muted);line-height:1.8;margin:0 0 20px}
 .category-panel #category-breakdown {grid-template-columns:minmax(250px,1fr) minmax(0,1fr);gap:0 24px}
 .category-chart {grid-column:1;grid-row:1 / span 6;width:100%;align-self:center}
 .category-chart svg {display:block;width:100%;overflow:visible}
@@ -257,7 +256,6 @@ button:disabled {opacity:.5;cursor:wait}
 }
 #category-dialog .dialoghead {margin-bottom:14px}
 #category-dialog h2 {font-size:20px}
-#category-summary {font-size:12px;flex-shrink:0}
 #category-tabs {gap:6px;margin-bottom:16px}
 #category-tabs button {padding:8px 10px}
 #category-items {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
@@ -282,7 +280,7 @@ button:disabled {opacity:.5;cursor:wait}
 }
 #category-dialog .dialoghead {flex-shrink:0}
 #category-items .category-entry div > span {
- font-size:14px;line-height:1.6;
+ font-size:14px;line-height:1.6;font-weight:650;
 }
 #category-items .category-entry small {font-size:11px;line-height:1.5}
 .category-panel details {
@@ -768,8 +766,7 @@ html[data-design=cards] #voice-open{background:var(--control);color:var(--fg)}
 html[data-design=cards] :is(input:not([type=radio]):not([type=checkbox]),textarea){background:var(--field);border-color:var(--field-line);color:var(--fg);box-shadow:var(--ds-shadow-field)}
 html[data-design=cards] :focus-visible{outline:2px solid var(--line-focus);outline-offset:2px}
 form .entry-actions.confirming-delete{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-form .entry-actions.confirming-delete :is(.primary,#delete-entry){width:100%;min-width:0;height:44px;min-height:44px;padding:0 8px;box-sizing:border-box}
-html form .entry-actions.confirming-delete .primary{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ink)!important;box-shadow:none}
+form .entry-actions.confirming-delete :is(#cancel-entry,#delete-entry){width:100%;min-width:0;height:44px;min-height:44px;padding:0 8px;box-sizing:border-box}
 html form .entry-actions.confirming-delete #delete-entry{color:white;background:#c32e37;border:1px solid #c32e37}
 </style><style>#budget-panel{background:var(--soft);color:var(--ink);border-radius:14px;padding:16px 20px;margin:16px 0 0}.budget-top{display:flex;align-items:center;gap:8px}.budget-top h3{margin:0 auto 0 0;font-size:14px}.budget-top button{font-size:12px;border-radius:8px;padding:5px 8px;color:var(--ink)}#budget-edit{background:var(--surface);border:1px solid var(--line)}#budget-panel dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 0}#budget-panel dt,#budget-note{font-size:12px;color:var(--muted)}#budget-panel dd{margin:4px 0 0;font-size:clamp(15px,2vw,22px);font-weight:550;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#budget-panel progress{display:block;width:100%;height:6px;margin-top:12px;accent-color:var(--accent)}#budget-panel[data-over=true] #budget-left{color:var(--danger,#be463b)}#budget-note:not(:empty){display:block;margin-top:8px}</style><style>
 #category-items button.category-entry {width:100%;text-align:left;color:inherit;cursor:pointer}
@@ -797,7 +794,101 @@ html form .entry-actions.confirming-delete #delete-entry{color:white;background:
 .scan-row,.part{border-top:1px solid var(--line);padding:10px 0}.scan-row label{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}.scan-row input[type=checkbox]{width:18px;height:18px;order:-1;margin:0}
 #review-body input,#entry-details input{margin-bottom:8px}
 @media(max-width:700px){#monthly-review{padding:16px}#review-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.review-card{padding:12px;overflow-wrap:anywhere}.review-card strong{font-size:17px}#monthly-review h2{width:100%}}
-</style></head><body><header><div class="nav"><div class="brand-stack"><b class="brand"><span class="mark" aria-hidden="true"><img src="/evening-routine/ledger/favicon.svg?v=3" width="30" height="30" alt=""></span>日账</b></div><span class="divider"></span><div class="book-stack"><select id="book" aria-label="选择账本"><option value="demo">示例账本</option><option value="mine">我的账本</option></select><div class="syncbar"><button id="import-local" hidden></button><span id="sync-status" role="status">登录后同步</span></div></div><div class="nav-account"><p class="nav-quote">一粥一饭，当思来处不易。</p><button id="account" class="account-button" type="button" aria-label="登录同步" title="登录同步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></button></div></div><section id="profile-menu" hidden aria-label="账户菜单"><div class="profile-identity"><span id="profile-avatar" aria-hidden="true"></span><div><strong id="profile-name"></strong><small id="profile-email"></small></div></div><div class="journey" title="累计有支出记录的日期，不要求连续"><div class="journey-label"><span>累计记账</span><small id="journey-scope"></small></div><div class="journey-value"><strong id="journey-days">0</strong><span>天</span></div></div><button id="theme-toggle" type="button" aria-haspopup="dialog"><span class="theme-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>切换主题</span><span aria-hidden="true">›</span></button><button id="profile-auth" type="button">登录同步</button><p id="profile-message" role="status"></p></section></header><main><div class="layout"><div class="calendar-column"><section class="calendar"><div class="monthbar"><h2 id="month"></h2><div class="controls"><button id="prev" aria-label="上个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14 6 8 12 14 18"/></svg></button><button id="today">今天</button><button id="next" aria-label="下个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 6 16 12 10 18"/></svg></button></div></div><section id="budget-panel" aria-label="月度预算" hidden><div class="budget-top"><h3>月度预算</h3><button id="budget-eye" type="button">显示金额</button><button id="budget-edit" type="button">设置预算</button></div><dl><div><dt>计划支出</dt><dd id="budget-plan">—</dd></div><div><dt>当前支出</dt><dd id="budget-spent">—</dd></div><div><dt id="balance-label">还可支出</dt><dd id="budget-left">—</dd></div></dl><progress id="budget-progress" aria-label="预算使用进度" hidden></progress><small id="budget-note" role="status"></small></section><div class="week"></div><div id="grid"></div></section><section class="category-panel"><h2>本月支出&amp;占比</h2><footer><div><small>本月支出</small><b id="total"></b></div><div><small>日均支出</small><b id="avg"></b></div><div class="spark" aria-hidden="true"></div><button id="summary-visibility" type="button" aria-label="显示本月和日均支出" aria-pressed="false" title="显示金额"></button></footer><div id="category-breakdown"></div></section></div><div class="sidebar"><aside><div class="eyebrow"><i></i> 当日明细</div><div class="datehead"><h2 id="date"></h2><small id="weekday"></small></div><div class="sum"><small>当日支出</small><b id="daytotal"></b></div><div class="listhead">支出记录 <span id="count"></span></div><div id="records"></div><div class="entry-actions"><button class="primary" id="addday">＋ 记一笔</button><button id="voice-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:middle"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg> 语音记账</button></div></aside></div><section id="category-dialog" aria-label="分类支出明细"><div class="dialoghead"><h2>分类明细</h2></div><p id="category-summary"></p><div id="category-tabs"></div><div id="category-items"></div></section></div><section id="monthly-review" class="category-panel"><div class="chips"><h2>月度消费回顾</h2><button id="review-prev" aria-label="上一月">‹</button><b id="review-month"></b><button id="review-next" aria-label="下一月">›</button><button id="review-eye"></button></div><div id="review-grid"></div><div class="chips"><button id="tag-filter">标签统计</button><button id="missing"></button><button id="organize">整理历史账单</button><button id="manage-tags">管理分类和标签</button><button id="undo-review" hidden>撤销上次批量修改</button></div><small>各项可重叠，未拆分的消费按整笔统计。固定支出以实际付款为准，分摊仅用于分析。</small></section></main><dialog><form><div class="dialoghead"><h2>记一笔</h2><button type="button" id="close" aria-label="关闭">×</button></div><label>日期<input name="date" type="date" required></label><label>金额（元）<input name="amount" type="number" step=".01" min=".01" max="99999999" required></label><label>项目<input name="name" maxlength="40" required></label><fieldset class="categories"><legend>分类</legend><div id="categories"></div></fieldset><div id="entry-details"></div><div class="entry-actions"><button class="primary">保存</button><button type="button" id="delete-entry" hidden>删除</button></div><small id="error" role="alert"></small></form></dialog><dialog id="theme-settings" aria-labelledby="theme-title"><div class="dialoghead"><h2 id="theme-title">切换主题</h2><button aria-label="关闭" type="button">×</button></div><div class="theme-row"><label for="theme-dark">深色模式</label><input id="theme-dark" type="checkbox" role="switch"></div><div class="theme-row"><label for="design-choice">设计风格</label><select id="design-choice"><option value="classic">日账经典</option><option value="cards">Cards 卡片</option></select></div></dialog><dialog id="budget-dialog" aria-labelledby="budget-title"><div class="dialoghead"><h2 id="budget-title">设置月度预算</h2><button type="button" aria-label="关闭">×</button></div><form id="budget-form"><label>计划支出（元）<input name="limit" type="number" min="0" max="9999999999.99" step="0.01" required inputmode="decimal"></label><p role="status"></p><button class="primary">保存预算</button></form></dialog><dialog id="review-dialog"><div class="dialoghead"><h2 id="review-title"></h2><button id="review-close" aria-label="关闭">×</button></div><div id="review-body"></div></dialog><dialog id="account-dialog"><div class="dialoghead"><h2>云端账本</h2><button type="button" id="account-close" aria-label="关闭">×</button></div><form id="login-form"><label>邮箱<input name="email" type="email" autocomplete="email" required></label><label>密码<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><button class="primary" type="submit">登录</button><div class="auth-actions"><button id="signup" type="button">首次使用，注册账号</button><button id="reset-password" type="button">忘记密码</button></div></form><div id="signed-in" hidden><p id="account-email"></p><button id="logout" class="another">退出登录</button></div><form id="new-password" hidden><label>新密码<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><button class="primary">更新密码</button></form><p id="account-message" role="status"></p></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.81.1/dist/umd/supabase.js" crossorigin="anonymous" integrity="sha384-qmLe2vls59SnfpN2OJ/tjAASSNP+R7nmj+MyytoaCmVRjJbVGsUaFkxJW4jGpaqh"></script><script>const $=s=>document.querySelector(s);
+/* Use the ledger's shared scrollbar; the header and actions stay outside it. */
+:is(#entry-dialog,#shortcut-editor,#shortcut-library){
+ --edge:26px;--link:#236247;--danger:#b42f38;
+ padding:0;width:min(432px,calc(100vw - 24px));overflow:hidden;max-height:92dvh;
+}
+[data-theme=dark] :is(#entry-dialog,#shortcut-editor,#shortcut-library){--link:#a6d6b9;--danger:#ffa1a6}
+#entry-dialog form,#shortcut-editor form,#shortcut-library[open]{display:flex;flex-direction:column;max-height:calc(92dvh - 2px)}
+:is(#entry-dialog,#shortcut-editor,#shortcut-library) .dialoghead{flex:none;padding:22px var(--edge) 10px;margin:0;gap:12px}
+:is(#entry-dialog,#shortcut-editor,#shortcut-library) h2{font-size:22px;margin:0 auto 0 0}
+#entry-dialog #ask-delete,#drop-shortcut{width:auto;border-radius:10px;font-size:13px;color:var(--danger);padding:5px 6px}
+.entry-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0 var(--edge) 14px;margin-right:6px;padding-right:max(6px,calc(var(--edge) - 16px))}
+.entry-scroll label:not(.category),.entry-scroll .categories{margin:0 0 16px}
+.entry-scroll label:first-child:not(.category){margin-top:9px}
+.entry-scroll label,.entry-scroll legend{font-size:13px;font-weight:500}
+.entry-scroll input:not([type=radio]){height:42px;font-size:15px}
+.entry-scroll input::placeholder{font-size:13px;color:var(--muted);opacity:.76}
+.entry-scroll .category span{font-size:13px;font-weight:400;padding:8px 15px;color:var(--ink);background:var(--surface)}
+#entry-dialog .category input:checked+span{background:var(--ink);color:var(--surface)}
+#entry-details{margin:0;font-size:12px}
+.entry-footer{flex:none;padding:16px var(--edge) 22px;border-top:1px solid var(--line)}
+.entry-footer .entry-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:12px}
+.entry-footer button{width:100%;height:44px;border-radius:999px;font-size:14px;font-weight:550}
+.entry-outline{border:1px solid var(--ink)}
+.entry-outline:hover,.entry-scroll .chip:hover{background:var(--soft)}
+html[data-design=cards] .entry-footer button{border-radius:var(--ds-radius-button)}
+#error:empty{display:none}
+#error:not(:empty),#shortcut-editor small{display:block;font-size:12px;color:var(--danger);margin:0 0 10px;line-height:1.6}
+.shortcut-head{display:flex;align-items:center;justify-content:space-between;color:var(--muted)}
+.shortcut-link{color:var(--link);padding:5px 0;font-size:12px}
+#entry-details .chips{gap:7px;margin:8px 0 12px}
+.entry-scroll .chip{overflow-wrap:anywhere;max-width:100%;padding:6px 12px;min-height:32px}
+#recent-shortcuts .chip{background:var(--soft);border-color:transparent}
+.entry-scroll .chip[aria-pressed=true],#recent-shortcuts .chip[aria-pressed=true]{background:color-mix(in srgb,var(--link) 12%,var(--surface));color:var(--link);border-color:color-mix(in srgb,var(--link) 36%,var(--surface))}
+#add-shortcut{margin-left:auto;background:none;border:1px dashed color-mix(in srgb,var(--link) 55%,var(--surface));color:var(--link);padding:6px 12px;border-radius:99px}
+.shortcut-groups{border-top:1px solid var(--line);padding-top:6px}
+.shortcut-toggle{padding:10px 0;display:flex;width:100%;align-items:center;gap:8px;font-weight:550;font-size:13px}
+.shortcut-toggle span{color:var(--muted);font-weight:400;font-size:11px}
+.shortcut-toggle:after{content:'';width:6px;height:6px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 5px 3px auto}
+.shortcut-toggle[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:-3px}
+#shortcut-library h3{font-size:13px;color:var(--muted);margin:16px 0 6px;font-weight:500}
+#shortcut-library .chip:after{content:'  ›';color:var(--muted)}
+#shortcut-editor #drop-shortcut{padding:8px 0}
+#shortcut-editor .primary.danger{background:#c32e37;color:white}
+@media(max-width:460px){
+ :is(#entry-dialog,#shortcut-editor,#shortcut-library){--edge:18px}
+ .entry-scroll .category span{padding:7px 12px}
+ .entry-scroll .chip,#add-shortcut{padding:5px 9px}
+ .entry-footer{padding-block:12px 16px}
+ .entry-scroll label:not(.category),.entry-scroll .categories{margin-bottom:12px}
+}
+html[data-design=cards] :is(#entry-dialog,#shortcut-editor,#shortcut-library){--muted:var(--fg-muted);--soft:var(--subtle)}
+</style></head><body><header><div class="nav"><div class="brand-stack"><b class="brand"><span class="mark" aria-hidden="true"><img src="/evening-routine/ledger/favicon.svg?v=3" width="30" height="30" alt=""></span>日账</b></div><span class="divider"></span><div class="book-stack"><select id="book" aria-label="选择账本"><option value="demo">示例账本</option><option value="mine">我的账本</option></select><div class="syncbar"><button id="import-local" hidden></button><span id="sync-status" role="status">登录后同步</span></div></div><div class="nav-account"><p class="nav-quote">一粥一饭，当思来处不易。</p><button id="account" class="account-button" type="button" aria-label="登录同步" title="登录同步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></button></div></div><section id="profile-menu" hidden aria-label="账户菜单"><div class="profile-identity"><span id="profile-avatar" aria-hidden="true"></span><div><strong id="profile-name"></strong><small id="profile-email"></small></div></div><div class="journey" title="累计有支出记录的日期，不要求连续"><div class="journey-label"><span>累计记账</span><small id="journey-scope"></small></div><div class="journey-value"><strong id="journey-days">0</strong><span>天</span></div></div><button id="theme-toggle" type="button" aria-haspopup="dialog"><span class="theme-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>切换主题</span><span aria-hidden="true">›</span></button><button id="profile-auth" type="button">登录同步</button><p id="profile-message" role="status"></p></section></header><main><div class="layout"><div class="calendar-column"><section class="calendar"><div class="monthbar"><h2 id="month"></h2><div class="controls"><button id="prev" aria-label="上个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14 6 8 12 14 18"/></svg></button><button id="today">今天</button><button id="next" aria-label="下个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 6 16 12 10 18"/></svg></button></div></div><section id="budget-panel" aria-label="月度预算" hidden><div class="budget-top"><h3>月度预算</h3><button id="budget-eye" type="button">显示金额</button><button id="budget-edit" type="button">设置预算</button></div><dl><div><dt>计划支出</dt><dd id="budget-plan">—</dd></div><div><dt>当前支出</dt><dd id="budget-spent">—</dd></div><div><dt id="balance-label">还可支出</dt><dd id="budget-left">—</dd></div></dl><progress id="budget-progress" aria-label="预算使用进度" hidden></progress><small id="budget-note" role="status"></small></section><div class="week"></div><div id="grid"></div></section><section class="category-panel"><h2>本月支出&amp;占比</h2><footer><div><small>本月支出</small><b id="total"></b></div><div><small>日均支出</small><b id="avg"></b></div><div class="spark" aria-hidden="true"></div><button id="summary-visibility" type="button" aria-label="显示本月和日均支出" aria-pressed="false" title="显示金额"></button></footer><div id="category-breakdown"></div></section></div><div class="sidebar"><aside><div class="eyebrow"><i></i> 当日明细</div><div class="datehead"><h2 id="date"></h2><small id="weekday"></small></div><div class="sum"><small>当日支出</small><b id="daytotal"></b></div><div class="listhead">支出记录 <span id="count"></span></div><div id="records"></div><div class="entry-actions"><button class="primary" id="addday">＋ 记一笔</button><button id="voice-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:middle"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg> 语音记账</button></div></aside></div><section id="category-dialog" aria-label="分类支出明细"><div class="dialoghead"><h2>分类明细</h2></div><div id="category-tabs"></div><div id="category-items"></div></section></div><section id="monthly-review" class="category-panel"><div class="chips"><h2>月度消费回顾</h2><button id="review-prev" aria-label="上一月">‹</button><b id="review-month"></b><button id="review-next" aria-label="下一月">›</button><button id="review-eye"></button></div><div id="review-grid"></div><div class="chips"><button id="tag-filter">标签统计</button><button id="missing"></button><button id="organize">整理历史账单</button><button id="manage-tags">管理分类和标签</button><button id="undo-review" hidden>撤销上次批量修改</button></div><small>各项可重叠，未拆分的消费按整笔统计。固定支出以实际付款为准，分摊仅用于分析。</small></section></main><dialog id="entry-dialog" aria-labelledby="entry-title">
+ <form>
+  <div class="dialoghead">
+   <h2 id="entry-title">记一笔</h2>
+   <button type="button" id="ask-delete" hidden>删除</button>
+   <button type="button" id="close" aria-label="关闭">×</button>
+  </div>
+  <div class="entry-scroll">
+   <label>日期<input name="date" type="date" required></label>
+   <label>金额（元）<input name="amount" type="number" step=".01" min=".01" max="99999999" required inputmode="decimal" placeholder="0.00"></label>
+   <fieldset class="categories"><legend>分类</legend><div id="categories"></div></fieldset>
+   <label>备注<input name="name" maxlength="40" required placeholder="输入备注…" autocomplete="off"></label>
+   <div id="entry-details"></div>
+  </div>
+  <div class="entry-footer">
+   <small id="error" role="alert"></small>
+   <div class="entry-actions">
+    <button type="button" id="cancel-entry" class="entry-outline">取消</button>
+    <button type="submit" class="primary">保存</button>
+    <button type="button" id="delete-entry" hidden>确认删除</button>
+   </div>
+  </div>
+ </form>
+</dialog>
+<dialog id="shortcut-library" aria-labelledby="library-title">
+ <div class="dialoghead"><h2 id="library-title">管理快捷标签</h2><button type="button" aria-label="关闭">×</button></div>
+ <div class="entry-scroll"></div>
+ <div class="entry-footer"><button class="primary" type="button">＋ 新增标签</button></div>
+</dialog>
+<dialog id="shortcut-editor" aria-labelledby="shortcut-title">
+ <form>
+  <div class="dialoghead"><h2 id="shortcut-title">新增标签</h2><button type="button" aria-label="关闭">×</button></div>
+  <div class="entry-scroll">
+   <label>标签名称<input name="title" maxlength="16" autocomplete="off" required></label>
+   <fieldset class="categories"><legend>所属分类</legend><div class="chips"></div></fieldset>
+   <button id="drop-shortcut" type="button">删除快捷标签</button>
+   <small role="alert"></small>
+  </div>
+  <div class="entry-footer"><div class="entry-actions">
+   <button type="button" class="entry-outline">取消</button><button class="primary">保存</button>
+  </div></div>
+ </form>
+</dialog>
+<dialog id="theme-settings" aria-labelledby="theme-title"><div class="dialoghead"><h2 id="theme-title">切换主题</h2><button aria-label="关闭" type="button">×</button></div><div class="theme-row"><label for="theme-dark">深色模式</label><input id="theme-dark" type="checkbox" role="switch"></div><div class="theme-row"><label for="design-choice">设计风格</label><select id="design-choice"><option value="classic">日账经典</option><option value="cards">Cards 卡片</option></select></div></dialog><dialog id="budget-dialog" aria-labelledby="budget-title"><div class="dialoghead"><h2 id="budget-title">设置月度预算</h2><button type="button" aria-label="关闭">×</button></div><form id="budget-form"><label>计划支出（元）<input name="limit" type="number" min="0" max="9999999999.99" step="0.01" required inputmode="decimal"></label><p role="status"></p><button class="primary">保存预算</button></form></dialog><dialog id="review-dialog"><div class="dialoghead"><h2 id="review-title"></h2><button id="review-close" aria-label="关闭">×</button></div><div id="review-body"></div></dialog><dialog id="account-dialog"><div class="dialoghead"><h2>云端账本</h2><button type="button" id="account-close" aria-label="关闭">×</button></div><form id="login-form"><label>邮箱<input name="email" type="email" autocomplete="email" required></label><label>密码<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><button class="primary" type="submit">登录</button><div class="auth-actions"><button id="signup" type="button">首次使用，注册账号</button><button id="reset-password" type="button">忘记密码</button></div></form><div id="signed-in" hidden><p id="account-email"></p><button id="logout" class="another">退出登录</button></div><form id="new-password" hidden><label>新密码<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><button class="primary">更新密码</button></form><p id="account-message" role="status"></p></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.81.1/dist/umd/supabase.js" crossorigin="anonymous" integrity="sha384-qmLe2vls59SnfpN2OJ/tjAASSNP+R7nmj+MyytoaCmVRjJbVGsUaFkxJW4jGpaqh"></script><script>const $=s=>document.querySelector(s);
 const colors=['#f3f4f0','#e3efe5','#b5d5bf','#76ac8c','#285d46'];
 let summaryVisible = false;
 const categories=['餐饮','医疗','交通','购物','其它','娱乐','居住','通讯'];
@@ -979,7 +1070,7 @@ function openEntry(index = null) {
  editingIndex = index;
  const record = index === null ? null : ledgerEntries()[index];
  editingRecord = record ? {...record} : null;
- $('#delete-entry').hidden=!record;
+ $('#ask-delete').hidden=!record;
  setDeleteConfirmation(false);
  entryId = record?.id || crypto.randomUUID();
  pendingMutation = null;
@@ -989,20 +1080,25 @@ function openEntry(index = null) {
  form.elements.name.value = record ? record.name : '';
  form.elements.category.value = record ? String(record.c) : '0';
  $('#error').textContent = '';
- dialog.showModal();
- setupDetails(record);form.elements.amount.focus();
+ setupDetails(record);dialog.showModal();form.elements.amount.focus({preventScroll:true});
+ dialog.querySelector('.entry-scroll').scrollTop=0;
 }
 $('#addday').onclick = () => openEntry();
-$('#close').onclick = () => dialog.close();
+$('#close').onclick = () => {if(!cloudSaving)dialog.close();};
+$('#cancel-entry').onclick = () => {
+ if(cloudSaving)return;
+ if(!$('#delete-entry').hidden)setDeleteConfirmation(false);
+ else dialog.close();
+};
 form.onsubmit = async event => {
  event.preventDefault();
- if ($('#delete-entry').textContent === '确认删除') return;
+ if (!$('#delete-entry').hidden||cloudSaving) return;
  if(book === 'mine' && !cloudUser){$('#error').textContent='请先登录后再保存';return;}
  if (!form.reportValidity()) return;
  const fields = new FormData(form);
  const name = fields.get('name').trim();
  if (!name) {
-  $('#error').textContent = '请输入项目名称';
+  $('#error').textContent = '请输入备注或选择快捷标签';
   return;
  }
  const date = fields.get('date');
@@ -1200,6 +1296,7 @@ async function saveConfig(next){
  if(book==='mine'){
   if(!cloudReady||!cloudUser)throw Error('请先登录并完成同步');
   const owner=cloudUser.id;
+  refreshSequence++;
   const {error}=await cloud.from('ledger_settings').upsert({owner_id:owner,config:next});
   if(error||owner!==cloudUser?.id)throw Error('设置保存失败，请重试');
   cloudConfig=next;
@@ -1239,43 +1336,177 @@ function picker(initial=[],short=false){
  more.append(el('summary','全部标签 · 搜索与新建'),search,create,all);root.append(top,quick,more);paint();
  return {root,get:()=>[...picked],recommend(values){recommended=values;paint();}};
 }
-let readInfo;
-function setupDetails(record){
- const host=$('#entry-details'),info=record?.info||{},pick=picker(info.tags||[]);
- const hint=el('div'),name=form.elements.name,category=form.elements.category;
- const extras=el('details'),parts=el('div'),shop=fieldInput('text',info.shop,'商户名称（选填）');
- const family=amountInput(info.family,'家人承担的金额'),months=fieldInput('number',info.months||1,'覆盖月数'),start=fieldInput('month',info.start,'覆盖开始月');
- months.min=1;months.max=120;
- const cycle=choice(['单次','每月','每季度','每半年','每年','自定义'].map(x=>[x,x]),info.cycle||'单次');
- cycle.onchange=()=>{months.value=({'每月':1,'每季度':3,'每半年':6,'每年':12})[cycle.value]||1;};
- function refresh(){
-  const s=suggest(name.value);
-  const defaults={0:['早餐','午餐','晚餐','饮品','零食'],2:groups.交通方式.split(' '),3:['超市','网购','家人'],6:['房租','水电燃气'],7:['手机话费']}[category.value]||[];
-  pick.recommend(unique([...s.tags,...defaults]));hint.replaceChildren();
-  if(s.c!=null&&String(s.c)!==category.value)hint.append(action('建议改为「'+categories[s.c]+'」',()=>{category.value=String(s.c);refresh();}));
+// Shortcut preferences are separate from tag IDs used by reports and old bills.
+function shortcutList(picked) {
+ const now=book==='mine'?new Date():selected;
+ const start=key(new Date(now.getFullYear(),now.getMonth()-1,1));
+ const end=key(new Date(now.getFullYear(),now.getMonth()+1,1));
+ const usage=new Map();
+ for(const r of ledgerEntries()){
+  if(r.date<start||r.date>=end)continue;
+  const tags=unique([...(r.info?.tags||[]),...(r.info?.parts||[]).flatMap(p=>p.tags||[])]);
+  for(const id of tags){
+   const item=usage.get(id)||{count:0,last:'',byCategory:new Map()};
+   item.count++;
+   if(item.last<r.date)item.last=r.date;
+   item.byCategory.set(r.c,(item.byCategory.get(r.c)||0)+1);
+   usage.set(id,item);
+  }
  }
- name.oninput=refresh;$('#categories').onchange=refresh;
- function addPart(p={}){
-  const row=el('div',null,'part'),amount=amountInput(p.amount,'明细金额'),tags=picker(p.tags||[],true);
-  amount.required=true;amount.min='.01';
-  row.append(amount,tags.root,action('移除明细',()=>row.remove()));
-  row.read=()=>({amount:centsOf(amount),tags:tags.get()});parts.append(row);
+ const prefs=new Map((config().shortcuts||[]).map(p=>[p.id,p]));
+ const list=[];
+ for(const id of tagNames()){
+  const pref=prefs.get(id),stats=usage.get(id);
+  if(pref?.hidden||(!stats&&!pref&&!picked.has(id)&&baseTags.includes(id)))continue;
+  const common=stats&&[...stats.byCategory].sort((a,b)=>b[1]-a[1])[0][0];
+  const c=pref?.c??common??4;
+  list.push({id,name:pref?.alias||labelOf(id),c:categories[c]?c:4,count:stats?.count||0,last:stats?.last||''});
  }
- (info.parts||[]).forEach(addPart);
- extras.open=!!info.parts?.length||info.family!=null||!!info.start;
- extras.append(el('summary','商户、家庭金额、固定费用与拆分'),labeled('商户（留空按名称识别）',shop),labeled('计入家庭的金额（元，留空计整笔）',family),labeled('支付周期',cycle),labeled('覆盖开始月（默认付款月）',start),labeled('覆盖月数（仅限标记固定支出的费用）',months),el('small','整笔标签会应用到每条明细。拆分时，把零食等商品标签只选在对应明细上。'),parts,action('＋ 添加明细',()=>addPart()));
- host.replaceChildren(el('b','标签（选填）'),hint,pick.root,extras);refresh();
- readInfo=amount=>{
-  const split=[...parts.children].map(n=>n.read());
-  const tags=pick.get();
-  if(split.length&&split.reduce((n,p)=>n+p.amount,0)!==amount)throw Error('拆分金额之和必须等于账单金额');
-  const share=family.value===''?null:centsOf(family);
-  if(share!=null&&share>amount)throw Error('家庭金额不能超过账单金额');
-  if(share!=null&&!expand(tags).includes('家人'))tags.push('家人');
-  return {tags,parts:split,family:share,shop:shop.value.trim(),months:Number(months.value)||1,start:start.value,cycle:cycle.value};
- };
+ return list.sort((a,b)=>b.count-a.count||b.last.localeCompare(a.last));
 }
 
+let readInfo;
+function setupDetails(record){
+ const host=$('#entry-details'),info=record?.info||{},memo=form.elements.name;
+ const picked=new Set(info.tags||[]),inserted=new Map();
+ const library=$('#shortcut-library'),editor=$('#shortcut-editor'),edit=editor.querySelector('form');
+ const current=()=>Number(form.elements.category.value);
+ let list=shortcutList(picked),more=false,opened=new Set([current()]),busy=false;
+ const pieces=()=>memo.value.split('·').map(s=>s.trim()).filter(Boolean);
+ const appended=name=>[memo.value.trim(),name].filter(Boolean).join(' · ');
+ function selectTag(t){
+  if(!pieces().includes(t.name)){
+   if(appended(t.name).length>memo.maxLength)return false;
+   memo.value=appended(t.name);
+   inserted.set(t.id,t.name);
+  }
+  picked.add(t.id);
+  return true;
+ }
+ function chip(t){
+  const b=action(t.name,()=>{
+   if(picked.delete(t.id)){
+    const part=inserted.get(t.id);
+    if(part&&pieces().includes(part))memo.value=pieces().filter(s=>s!==part).join(' · ');
+    inserted.delete(t.id);
+   }else if(!selectTag(t)){
+    $('#error').textContent='备注最多 40 个字，请精简后再添加。';return;
+   }
+   $('#error').textContent='';
+   b.setAttribute('aria-pressed',String(picked.has(t.id)));
+  });
+  b.setAttribute('aria-pressed',String(picked.has(t.id)));
+  return b;
+ }
+ function paint(){
+  const top=list.filter(t=>t.count).slice(0,3),rest=list.filter(t=>!top.includes(t));
+  const head=el('div',null,'shortcut-head');
+  head.append(el('span',top.length?'最近常用':'快捷标签'),action('管理标签',()=>{drawLibrary();library.showModal();},'shortcut-link'));
+  const quick=el('div',null,'chips'),add=action('＋ 自定义',()=>editTag(null,true),'shortcut-link');
+  quick.id='recent-shortcuts';add.id='add-shortcut';
+  quick.append(...top.map(chip),add);
+  const container=el('div',null,'shortcut-groups');
+  for(const c of [current(),...categoryOrder.filter(c=>c!==current())]){
+   const items=rest.filter(t=>t.c===c);
+   if(!items.length||(!more&&c!==current()))continue;
+   const chips=el('div',null,'chips'),toggle=action(categories[c],()=>{
+    if(opened.has(c))opened.delete(c);else opened.add(c);
+    chips.hidden=!opened.has(c);toggle.setAttribute('aria-expanded',String(!chips.hidden));
+   },'shortcut-toggle');
+   toggle.append(el('span',items.length+' 个'));
+   chips.hidden=!opened.has(c);toggle.setAttribute('aria-expanded',String(!chips.hidden));
+   chips.append(...items.map(chip));container.append(toggle,chips);
+  }
+  host.replaceChildren(head,quick);
+  if(container.children.length)host.append(container);
+  if(rest.some(t=>t.c!==current())){
+   const expand=action(more?'收起其它分类':'查看其它分类',()=>{more=!more;paint();},'shortcut-link');
+   expand.setAttribute('aria-expanded',String(more));host.append(expand);
+  }
+ }
+ function drawLibrary(){
+  const body=library.querySelector('.entry-scroll');
+  body.replaceChildren();
+  for(const c of categoryOrder){
+   const items=list.filter(t=>t.c===c);
+   if(!items.length)continue;
+   const row=el('div',null,'chips');
+   row.append(...items.map(t=>action(t.name,()=>editTag(t,false))));
+   body.append(el('h3',categories[c]),row);
+  }
+  if(!list.length)body.append(el('p','还没有快捷标签。','empty'));
+ }
+ function editTag(item,quick){
+  const field=edit.elements.namedItem('title'),drop=$('#drop-shortcut'),error=edit.querySelector('small');
+  const submit=edit.querySelector('.primary'),cancel=edit.querySelector('.entry-outline');
+  let c=item?.c??current(),deleting=false;
+  $('#shortcut-title').textContent=item?'编辑标签':'新增标签';
+  field.value=item?.name||'';
+  function choices(){
+   edit.querySelector('.chips').replaceChildren(...categoryOrder.map(i=>{
+    const b=action(categories[i],()=>{c=i;choices();});b.setAttribute('aria-pressed',String(i===c));return b;
+   }));
+  }
+  function confirmDelete(active){
+   deleting=active;drop.hidden=!item||active;
+   field.disabled=active;edit.querySelector('fieldset').disabled=active;
+   submit.classList.toggle('danger',active);
+   submit.textContent=active?'确认删除':quick?'添加并填入':'保存';
+   error.textContent=active?'只移除快捷标签，已有的备注和账单标签会保留。':'';
+  }
+  choices();confirmDelete(false);
+  drop.onclick=()=>{confirmDelete(true);cancel.focus();};
+  cancel.onclick=()=>{if(deleting)confirmDelete(false);else editor.close();};
+  edit.onsubmit=async event=>{
+   event.preventDefault();
+   if(busy)return;
+   const name=field.value.trim(),cfg=config(),prefs=cfg.shortcuts||[];
+   const same=tagNames().find(id=>labelOf(id)===name);
+   const id=item?.id||same||crypto.randomUUID();
+   if(!deleting){
+    if(!name||name.includes('·')){error.textContent='请输入不含间隔号的标签名。';return;}
+    if((same&&same!==id)||list.some(t=>t.id!==item?.id&&(t.name===name||t.id===id))){
+     error.textContent='已有同名标签。';return;
+    }
+    if(quick&&!pieces().includes(name)&&appended(name).length>memo.maxLength){
+     error.textContent='备注最多 40 个字，请精简后再添加。';return;
+    }
+   }
+   const pref=deleting?{id,hidden:true}:{id,c,alias:baseTags.includes(id)?name:undefined};
+   const next={...cfg,shortcuts:[...prefs.filter(p=>p.id!==id),pref]};
+   if(!deleting&&!baseTags.includes(id)){
+    next.tags=same||item?custom().map(t=>t.id===id?{...t,name}:t):[...custom(),{id,name,group:'自定义'}];
+   }
+   busy=true;edit.inert=true;
+   try{
+    await saveConfig(next);
+    if(!editor.open||!dialog.open)return;
+    if(quick)selectTag({id,name});
+    if(!deleting){opened.add(c);if(c!==current())more=true;}
+    list=shortcutList(picked);paint();drawLibrary();editor.close();
+   }catch(e){error.textContent=e.message;}
+   finally{busy=false;edit.inert=false;}
+  };
+  editor.showModal();field.focus();
+ }
+ editor.oncancel=e=>{if(busy)e.preventDefault();};
+ editor.querySelector('.dialoghead button').onclick=()=>editor.close();
+ library.querySelector('.dialoghead button').onclick=()=>library.close();
+ library.querySelector('.primary').onclick=()=>editTag(null,false);
+ $('#categories').onchange=()=>{opened=new Set([current()]);more=false;paint();};
+ memo.oninput=()=>{
+  for(const [id,part] of inserted)if(!pieces().includes(part)){
+   inserted.delete(id);picked.delete(id);
+  }
+  $('#error').textContent='';paint();
+ };
+ paint();
+ readInfo=amount=>{
+  if(info.parts?.length&&info.parts.reduce((sum,p)=>sum+p.amount,0)!==amount)throw Error('已有拆分明细，金额需与明细合计一致。');
+  if(info.family!=null&&info.family>amount)throw Error('金额不能低于已分配的家庭金额。');
+  return {...info,tags:[...picked]};
+ };
+}
 
 const reviewDialog=$('#review-dialog');
 function openSheet(title){
@@ -1590,10 +1821,7 @@ function showCategory(index, preserveScroll = false) {
   item.append(text,value);
   $('#category-items').append(item);
  }
- const amount=rows.reduce((sum,row)=>sum+row.amount,0);
- const total=ledgerEntries().filter(row=>row.date.startsWith(prefix+'-')).reduce((sum,row)=>sum+row.amount,0);
  $('#category-dialog h2').textContent=categories[index]+'明细';
- $('#category-summary').textContent=prefix+' · '+rows.length+' 笔 · '+money(amount)+' · 占比 '+(total?amount/total*100:0).toFixed(1)+'%';
  $('#category-items').scrollTop=preserveScroll ? previousScroll : 0;
  if (!rows.length) $('#category-items').textContent = '本月暂无此类支出';
  document.querySelectorAll('#category-breakdown details').forEach(row => {
@@ -1696,7 +1924,7 @@ function setAccount(user) {
  cloudUser = user;cloudConfig={};undoBatch=null;reviewDialog.close();setCategories();
  cloudRows = [];
  cloudReady = false;
- dialog.close();
+ $('#shortcut-editor').close();$('#shortcut-library').close();dialog.close();
  activeCategory = 0;
  $('#category-items').replaceChildren();
  $('#sync-status').textContent = user ? '正在同步…' : '登录后同步';
@@ -1717,7 +1945,7 @@ async function saveCloudEntry(entry, previous) {
  refreshSequence++;
  const saveButton = form.querySelector('.primary');
  saveButton.disabled = true;
- $('#close').disabled = true;
+ form.inert=true;
  $('#error').textContent = '';
  $('#sync-status').textContent = '正在保存…';
  try {
@@ -1745,7 +1973,7 @@ async function saveCloudEntry(entry, previous) {
  } finally {
   cloudSaving = false;
   saveButton.disabled = false;
-  $('#close').disabled = false;
+  form.inert=false;
  }
 }
 dialog.addEventListener('cancel', event => {if (cloudSaving) event.preventDefault();});
@@ -1920,16 +2148,18 @@ document.querySelector('#logout-proceed').onclick=async()=>{
 function setDeleteConfirmation(active) {
  const primary = form.querySelector('.entry-actions .primary');
  primary.parentElement.classList.toggle('confirming-delete',active);
- primary.type = active ? 'button' : 'submit';
- primary.textContent = active ? '取消' : '保存';
- primary.onclick = active ? () => setDeleteConfirmation(false) : null;
- $('#delete-entry').textContent = active ? '确认删除' : '删除';
+ primary.hidden = active;
+ $('#delete-entry').hidden = !active;
+ $('#ask-delete').hidden = active || !editingRecord;
  $('#error').textContent = '';
 }
+$('#ask-delete').onclick=()=>{
+ if(!editingRecord||cloudSaving)return;
+ setDeleteConfirmation(true);$('#cancel-entry').focus();
+};
 $('#delete-entry').onclick=async()=>{
  if(!editingRecord||cloudSaving)return;
- const button=$('#delete-entry');
- if(button.textContent==='删除'){setDeleteConfirmation(true);form.querySelector('.entry-actions .primary').focus();return;}
+ if($('#delete-entry').hidden)return;
  const record={...editingRecord}, targetBook=book, account=cloudUser?.id;
  cloudSaving=true;refreshSequence++;
  form.querySelectorAll('button').forEach(b=>b.disabled=true);
