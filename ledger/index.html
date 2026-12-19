@@ -824,8 +824,7 @@ html[data-design=cards] .entry-footer button{border-radius:var(--ds-radius-butto
 .shortcut-link{color:var(--link);padding:5px 0;font-size:12px}
 #entry-details .chips{gap:7px;margin:8px 0 12px}
 .entry-scroll .chip{overflow-wrap:anywhere;max-width:100%;padding:6px 12px;min-height:32px}
-#recent-shortcuts .chip{background:var(--soft);border-color:transparent}
-.entry-scroll .chip[aria-pressed=true],#recent-shortcuts .chip[aria-pressed=true]{background:color-mix(in srgb,var(--link) 12%,var(--surface));color:var(--link);border-color:color-mix(in srgb,var(--link) 36%,var(--surface))}
+.entry-scroll .chip[aria-pressed=true]{background:color-mix(in srgb,var(--link) 12%,var(--surface));color:var(--link);border-color:color-mix(in srgb,var(--link) 36%,var(--surface))}
 #add-shortcut{margin-left:auto;background:none;border:1px dashed color-mix(in srgb,var(--link) 55%,var(--surface));color:var(--link);padding:6px 12px;border-radius:99px}
 .shortcut-groups{border-top:1px solid var(--line);padding-top:6px}
 .shortcut-toggle{padding:10px 0;display:flex;width:100%;align-items:center;gap:8px;font-weight:550;font-size:13px}
@@ -946,6 +945,12 @@ html[data-design=cards] dialog .dialoghead button[aria-label="关闭"]{color:var
  #grid .cell:has(.long){padding-inline:1px}
  #grid .cell small.long{align-self:center}
 }
+#entry-details .shortcut-head{gap:14px;margin-bottom:12px}
+#entry-details .shortcut-head span{margin-right:auto}
+#entry-details #add-shortcut{margin-left:0}
+#shortcut-library .movable .chip{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#shortcut-library .movable .moving{background:var(--soft);color:var(--link);border-color:var(--link);cursor:grabbing}
+#shortcut-library .order-head button:disabled{opacity:.4}
 </style></head><body><header><div class="nav"><div class="brand-stack"><b class="brand"><span class="mark" aria-hidden="true"><img src="/evening-routine/ledger/favicon.svg?v=3" width="30" height="30" alt=""></span>日账</b></div><span class="divider"></span><div class="book-stack"><select id="book" aria-label="选择账本"><option value="demo">示例账本</option><option value="mine">我的账本</option></select><div class="syncbar"><button id="import-local" hidden></button><span id="sync-status" role="status">登录后同步</span></div></div><div class="nav-account"><p class="nav-quote">一粥一饭，当思来处不易。</p><button id="account" class="account-button" type="button" aria-label="登录同步" title="登录同步"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg></button></div></div><section id="profile-menu" hidden aria-label="账户菜单"><div class="profile-identity"><span id="profile-avatar" aria-hidden="true"></span><div><strong id="profile-name"></strong><small id="profile-email"></small></div></div><div class="journey" title="累计有支出记录的日期，不要求连续"><div class="journey-label"><span>累计记账</span><small id="journey-scope"></small></div><div class="journey-value"><strong id="journey-days">0</strong><span>天</span></div></div><button id="theme-toggle" type="button" aria-haspopup="dialog"><span class="theme-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>切换主题</span><span aria-hidden="true">›</span></button><button id="profile-auth" type="button">登录同步</button><p id="profile-message" role="status"></p></section></header><main><div class="layout"><div class="calendar-column"><section class="calendar"><div class="monthbar"><h2 id="month"></h2><div class="controls"><button id="prev" aria-label="上个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="14 6 8 12 14 18"/></svg></button><button id="today">今天</button><button id="next" aria-label="下个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="10 6 16 12 10 18"/></svg></button></div></div><section id="budget-panel" aria-label="月度预算" hidden><div class="budget-top"><h3>月度预算</h3><button id="budget-eye" type="button">显示金额</button><button id="budget-edit" type="button">设置预算</button></div><dl><div><dt>计划支出</dt><dd id="budget-plan">—</dd></div><div><dt>当前支出</dt><dd id="budget-spent">—</dd></div><div><dt id="balance-label">还可支出</dt><dd id="budget-left">—</dd></div></dl><div class="budget-foot"><progress id="budget-progress" aria-label="预算使用进度" hidden></progress><small id="budget-note" role="status"></small></div></section><div class="week"></div><div id="grid"></div></section><section class="category-panel"><h2>本月支出&amp;占比</h2><footer><div><small>本月支出</small><b id="total"></b></div><div><small>日均支出</small><b id="avg"></b></div><div class="spark" aria-hidden="true"></div><button id="summary-visibility" type="button" aria-label="显示本月和日均支出" aria-pressed="false" title="显示金额"></button></footer><div id="category-breakdown"></div></section></div><div class="sidebar"><aside><div class="eyebrow"><i></i> 当日明细</div><div class="datehead"><h2 id="date"></h2><small id="weekday"></small></div><div class="sum"><small>当日支出</small><b id="daytotal"></b></div><div class="listhead">支出记录 <span id="count"></span></div><div id="records"></div><div class="entry-actions"><button class="primary" id="addday">＋ 记一笔</button><button id="voice-open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="vertical-align:middle"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg> 语音记账</button></div></aside></div><section id="category-dialog" aria-label="分类支出明细"><div class="dialoghead"><h2>分类明细</h2></div><div id="category-tabs"></div><div id="category-items"></div></section></div><section id="monthly-review" class="category-panel"><div class="chips"><h2>月度消费回顾</h2><button id="review-prev" aria-label="上一月">‹</button><b id="review-month"></b><button id="review-next" aria-label="下一月">›</button><button id="review-eye"></button></div><div id="review-grid"></div><div class="chips"><button id="tag-filter">标签统计</button><button id="missing"></button><button id="organize">整理历史账单</button><button id="manage-tags">管理分类和标签</button><button id="undo-review" hidden>撤销上次批量修改</button></div><small>各项可重叠，未拆分的消费按整笔统计。固定支出以实际付款为准，分摊仅用于分析。</small></section></main><dialog id="entry-dialog" aria-labelledby="entry-title">
  <form>
   <div class="dialoghead">
@@ -1501,7 +1506,7 @@ function setupDetails(record){
  const picked=new Set(info.tags||[]),inserted=new Map();
  const library=$('#shortcut-library'),editor=$('#shortcut-editor'),edit=editor.querySelector('form');
  const current=()=>Number(form.elements.category.value);
- let list=shortcutList(picked),more=false,opened=new Set([current()]),busy=false;
+ let list=shortcutList(picked),opened=new Set([current()]),busy=false;
  const pieces=()=>memo.value.split('·').map(s=>s.trim()).filter(Boolean);
  // Re-open memo segments inserted on a previous save. Keep free text intact.
  for(const id of directTags(info.tags)){
@@ -1510,10 +1515,9 @@ function setupDetails(record){
  }
  function revealSelection(){
   const selected=directTags([...picked]);
-  const top=list.filter(t=>t.count).slice(0,3);
+
   for(const t of list){
-   if(!selected.includes(t.id)||top.includes(t)||(t.id==='固定支出'&&current()===6))continue;
-   if(t.c!==current())more=true;
+   if(!selected.includes(t.id)||(t.id==='固定支出'&&current()===6))continue;
    opened.add(t.c);
   }
  }
@@ -1549,17 +1553,15 @@ function setupDetails(record){
   return b;
  }
  function paint(){
-  const top=list.filter(t=>t.count).slice(0,3);
+
   const head=el('div',null,'shortcut-head');
-  head.append(el('span',top.length?'最近常用':'快捷标签'),action('管理标签',()=>{drawLibrary();library.showModal();},'shortcut-link'));
-  const quick=el('div',null,'chips'),add=action('＋ 自定义',()=>editTag(null,true),'shortcut-link');
-  quick.id='recent-shortcuts';add.id='add-shortcut';
-  quick.append(...top.map(chip),add);
+  const add=action('＋ 自定义',()=>editTag(null,true),'shortcut-link');
+  add.id='add-shortcut';
+  head.append(el('span','快捷标签'),action('管理标签',()=>{drawLibrary();library.showModal();body.scrollTop=0;},'shortcut-link'),add);
   const container=el('div',null,'shortcut-groups');
-  for(const c of [current(),...categoryOrder.filter(c=>c!==current())]){
-   // Recent items are also available in their group, in the user's own order.
+  for(const c of categoryOrder){
    const items=ordered(c).filter(t=>t.id!=='固定支出'||current()!==6);
-   if(!items.length||(!more&&c!==current()))continue;
+   if(!items.length)continue;
    const chips=el('div',null,'chips'),toggle=action(categories[c],()=>{
     if(opened.has(c))opened.delete(c);else opened.add(c);
     chips.hidden=!opened.has(c);toggle.setAttribute('aria-expanded',String(!chips.hidden));
@@ -1568,16 +1570,11 @@ function setupDetails(record){
    chips.hidden=!opened.has(c);toggle.setAttribute('aria-expanded',String(!chips.hidden));
    chips.append(...items.map(chip));container.append(toggle,chips);
   }
-  host.replaceChildren(head,quick);
+  host.replaceChildren(head);
   const splitTags=directTags((info.parts||[]).flatMap(p=>p.tags||[]));
   if(splitTags.length)host.append(el('small','拆分明细标签 · '+splitTags.map(labelOf).join(' / ')));
   if(container.children.length)host.append(container);
-  if(list.some(t=>t.c!==current()&&(t.id!=='固定支出'||current()!==6))){
-   const expand=action(more?'收起其它分类':'查看其它分类',()=>{more=!more;paint();},'shortcut-link');
-   expand.setAttribute('aria-expanded',String(more));host.append(expand);
-  }
  }
- // The top row remains frequency based. Explicit order applies within each group.
  function ordered(c){
   const ids=config().shortcutOrder?.[c]??(c===0?['早餐','午餐','晚餐']:c===6?fixedTopics:[]);
   const rank=t=>ids.includes(t.id)?ids.indexOf(t.id):Infinity;
@@ -1586,9 +1583,62 @@ function setupDetails(record){
  const body=library.querySelector('.entry-scroll'),footer=library.querySelector('.entry-footer');
  const addButton=footer.querySelector('.primary');
  let previousScroll=0;
+ function enableDrag(row,c){
+  row.classList.add('movable');
+  row.onpointerdown=start=>{
+   const chip=start.target.closest('.chip');
+   if(!chip||!start.isPrimary||start.button!==0||busy)return;
+   const original=[...row.children];
+   let dragging=false;
+   function finish(cancel){
+    row.onpointermove=row.onpointerup=row.onpointercancel=row.onlostpointercapture=null;
+    if(!dragging)return;
+    chip.classList.remove('moving');
+    if(cancel)row.replaceChildren(...original);
+    else updateDraft();
+   }
+   row.onpointermove=e=>{
+    if(e.pointerId!==start.pointerId)return;
+    if(!dragging){
+     if(Math.hypot(e.clientX-start.clientX,e.clientY-start.clientY)<6)return;
+     row.setPointerCapture(e.pointerId);
+     dragging=true;chip.classList.add('moving');
+    }
+    const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.chip');
+    if(!target||target===chip||target.parentNode!==row)return;
+    const forward=!!(chip.compareDocumentPosition(target)&Node.DOCUMENT_POSITION_FOLLOWING);
+    row.insertBefore(chip,forward?target.nextSibling:target);
+   };
+   row.onpointerup=()=>finish(false);
+   row.onpointercancel=()=>finish(true);row.onlostpointercapture=e=>{if(e.target===row)finish(true);};
+  };
+  function updateDraft(){
+   const ids=Array.from(row.children,b=>b.dataset.id);
+   const changed=ids.some((id,i)=>id!==ordered(c)[i].id);
+   if(changed)draft.set(c,ids);else draft.delete(c);
+   for(const b of body.querySelectorAll('.order-head button'))b.disabled=!!draft.size;
+   actions.replaceChildren(cancelButton,draft.size?saveDraft:addButton);
+  }
+ }
+ const draft=new Map(),actions=el('div',null,'entry-actions'),notice=el('small');
+ notice.setAttribute('role','status');
+ const cancelButton=action('取消',()=>library.close(),'entry-outline');
+ const saveDraft=action('保存排序',async()=>{
+  if(busy)return;
+  const cfg=config(),shortcutOrder={...cfg.shortcutOrder};
+  for(const [c,ids] of draft)shortcutOrder[c]=[...ids,...(shortcutOrder[c]||[]).filter(id=>!ids.includes(id))];
+  busy=true;library.inert=true;
+  try{
+   await saveConfig({...cfg,shortcutOrder});
+   if(library.open){paint();drawLibrary();}
+  }catch(error){notice.textContent=error.message;}
+  finally{busy=false;library.inert=false;}
+ },'primary');
  function drawLibrary(){
   $('#library-title').textContent='管理快捷标签';
-  body.replaceChildren();footer.replaceChildren(addButton);
+  draft.clear();notice.textContent='';
+  actions.replaceChildren(cancelButton,addButton);
+  body.replaceChildren();footer.replaceChildren(notice,actions);
   for(const c of categoryOrder){
    const items=ordered(c);
    if(!items.length)continue;
@@ -1598,7 +1648,16 @@ function setupDetails(record){
     const sort=action('排序',()=>sortGroup(c),'shortcut-link');
     sort.setAttribute('aria-label','调整'+categories[c]+'标签顺序');head.append(sort);
    }
-   row.append(...items.map(t=>action(t.name,()=>editTag(t,false))));
+   for(const t of items){
+    const chip=action(t.name,()=>{
+     if(draft.size){notice.textContent='请先保存排序，再编辑标签。';return;}
+     editTag(t,false);
+    });
+    chip.dataset.id=t.id;
+    if(items.length>1)chip.title='拖动排序，点击编辑';
+    row.append(chip);
+   }
+   if(items.length>1)enableDrag(row,c);
    body.append(head,row);
   }
   if(!list.length)body.append(el('p','还没有快捷标签。','empty'));
@@ -1730,7 +1789,7 @@ function setupDetails(record){
     if(!editor.open||!dialog.open)return;
     if(quick)selectTag({id,name});
     if(deleting)inserted.delete(id);
-    if(!deleting){opened.add(c);if(c!==current())more=true;}
+    if(!deleting){opened.add(c);}
     list=shortcutList(picked);paint();drawLibrary();editor.close();
    }catch(e){error.textContent=e.message;}
    finally{busy=false;edit.inert=false;}
@@ -1741,7 +1800,7 @@ function setupDetails(record){
  editor.querySelector('.dialoghead button').onclick=()=>editor.close();
  library.querySelector('.dialoghead button').onclick=()=>{if(!busy)library.close();};
  addButton.onclick=()=>editTag(null,false);
- $('#categories').onchange=()=>{opened=new Set([current()]);more=false;revealSelection();paint();};
+ $('#categories').onchange=()=>{opened=new Set([current()]);revealSelection();paint();};
  memo.oninput=()=>{
   for(const [id,part] of inserted)if(!pieces().includes(part)){
    inserted.delete(id);for(const raw of picked)if(canonicalTag(raw)===id)picked.delete(raw);
